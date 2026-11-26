@@ -1,0 +1,35 @@
+---
+import type { Lang } from '../data/types';
+import { SITE } from '../data/site';
+import { ui } from '../i18n/ui';
+import Portrait from './Portrait.astro';
+
+interface Props {
+  lang: Lang;
+}
+const { lang } = Astro.props;
+---
+
+<section class="contact" id="contacto" data-contact>
+  <div class="contact-grid">
+    <div class="contact-text">
+      <h2 class="section-title split" data-split>{ui.contact.title[lang]}</h2>
+      <p class="contact-lead">{ui.contact.lead[lang]}</p>
+      <a class="mail" href={`mailto:${SITE.email}`} data-mail>{SITE.email}</a>
+      <div class="contact-actions">
+        <a class="btn" href={SITE.linkedin} target="_blank" rel="noopener noreferrer">LinkedIn <span aria-hidden="true">↗</span></a>
+        <a class="btn" href={SITE.github} target="_blank" rel="noopener noreferrer">GitHub <span aria-hidden="true">↗</span></a>
+        <button class="btn" type="button" data-copy data-copied={ui.contact.copied[lang]}>{ui.contact.copy[lang]}</button>
+        <!-- TODO: el CV todavía no existe. Subir /public/cv.pdf. -->
+        <a class="btn solid" href={SITE.cv} download>{ui.contact.cv[lang]}</a>
+      </div>
+    </div>
+    <div class="contact-face portrait-wrap" data-contact-face>
+      <Portrait uid="contact" label={ui.hero.portraitAlt[lang]} />
+    </div>
+  </div>
+  <div class="closing">
+    <span>{ui.contact.closing[lang]}</span>
+    <span>© {new Date().getFullYear()} {SITE.name}. {ui.contact.footer[lang]}</span>
+  </div>
+</section>

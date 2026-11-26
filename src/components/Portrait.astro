@@ -1,0 +1,99 @@
+---
+/**
+ * Retrato vivo. El dibujo original es un solo path blanco (evenodd) sobre fondo negro.
+ * Para animarlo se separan tres partes del path y se redibujan en negro encima:
+ *   - cejas (subpaths 90 y 91) y boca (75): se mueven / deforman, el hueco queda blanco (piel);
+ *   - ojos: la pupila original se tapa con su propia silueta en blanco (medida en
+ *     src/data/eyes.ts) y se dibuja otra, negra, que se mueve bajo el párpado.
+ */
+import raw from '../assets/retrato.svg?raw';
+import { eyeShapes } from '../data/eyes';
+
+interface Props {
+  /** Define el path y el clip de barrido (una sola vez por página). */
+  defs?: boolean;
+  /** Incluye copias con trazo para la animación de dibujado. */
+  draw?: boolean;
+  label: string;
+  /** Prefijo único para los ids de los clipPath de esta instancia. */
+  uid?: string;
+}
+const { defs = false, draw = false, label, uid = 'h' } = Astro.props;
+
+const d = raw.match(/ d="([^"]+)"/)![1];
+const all = d
+  .split(/(?=M)/)
+  .map((s) => s.trim())
+  .filter(Boolean)
+  .map((s) => (/z$/i.test(s) ? s : s + ' Z'));
+
+const BROW_A = 90;
+const BROW_B = 91;
+const MOUTH = 75;
+const detached = new Set([BROW_A, BROW_B, MOUTH]);
+const mainD = all.filter((_, i) => !detached.has(i)).join(' ');
+---
+
+<svg
+  class="portrait"
+  viewBox="0 0 2048 2048"
+  role="img"
+  aria-label={label}
+  xmlns="http://www.w3.org/2000/svg"
+  data-portrait
+>
+  {
+    defs && (
+      <defs>
+        <path id="jr-d" d={mainD} />
+        <clipPath id="jr-wipe">
+          <rect class="wipe" x="0" y="0" width="2048" height="2048" />
+        </clipPath>
+      </defs>
+    )
+  }
+  <defs>
+    {
+      eyeShapes.map((e) => (
+        <>
+          <clipPath id={`jr-lid-${e.id}-${uid}`}>
+            <path d={e.clip} />
+          </clipPath>
+          <clipPath id={`jr-blink-${e.id}-${uid}`}>
+            <rect class="blink-rect" x="-120" y="-120" width="240" height="300" />
+          </clipPath>
+        </>
+      ))
+    }
+  </defs>
+  <g class="clipped" clip-path={draw ? 'url(#jr-wipe)' : undefined}>
+    <use href="#jr-d" fill="#fff" fill-rule="evenodd"></use>
+    <path class="mouth" d={all[MOUTH]} fill="#000"></path>
+    <path class="brow" data-brow="a" d={all[BROW_A]} fill="#000"></path>
+    <path class="brow" data-brow="b" d={all[BROW_B]} fill="#000"></path>
+    {
+      eyeShapes.map((e) => (
+        <g transform={`translate(${e.cx} ${e.cy})`} class="eye" data-eye={e.id}>
+          <path class="cover" d={e.cover} fill="#fff" stroke="#fff" stroke-width="3" stroke-linejoin="round" />
+          <g clip-path={`url(#jr-lid-${e.id}-${uid})`}>
+            <g clip-path={`url(#jr-blink-${e.id}-${uid})`}>
+              <g class="pupil-move">
+                <path class="pupil" d={e.shape} fill="#000" />
+              </g>
+            </g>
+          </g>
+          <path class="lash" d="M-46 0 Q0 22 46 0" fill="none" stroke="#000" stroke-width="9" stroke-linecap="round" opacity="0" />
+        </g>
+      ))
+    }
+  </g>
+  {
+    draw && (
+      <g class="strokes" fill="none" stroke="#fff" stroke-width="3.5" stroke-linejoin="round">
+        {all.map((s) => (
+          <path d={s} />
+        ))}
+      </g>
+    )
+  }
+</svg>

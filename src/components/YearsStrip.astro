@@ -1,0 +1,91 @@
+---
+/**
+ * Experiencia y educaciÃ³n como una tira horizontal de aÃ±os gigantes.
+ * Recibe los datos por props (`years` en src/data/experience.ts).
+ */
+import type { Lang } from '../data/types';
+import type { YearBlock } from '../data/experience';
+import { ui } from '../i18n/ui';
+
+interface Props {
+  lang: Lang;
+  years: YearBlock[];
+  certifications: { name: string; detail: Record<Lang, string> }[];
+  languages: { name: Record<Lang, string>; level: Record<Lang, string> }[];
+}
+const { lang, years, certifications, languages } = Astro.props;
+const kindLabel = {
+  work: { es: 'Trabajo', en: 'Work' },
+  edu: { es: 'Estudio', en: 'Study' },
+  award: { es: 'Logro', en: 'Award' },
+  cert: { es: 'CertificaciÃ³n', en: 'Certification' },
+  end: { es: 'Cierre', en: 'Wrap-up' },
+};
+---
+
+<section class="experience years" id="experiencia" data-years>
+  <div class="years-head">
+    <h2 class="section-title split" data-split>{ui.experience.title[lang]}</h2>
+    <p class="section-sub">{ui.experience.sub[lang]}</p>
+  </div>
+
+  <div class="years-viewport" data-viewport>
+    <div class="years-track" data-track>
+      {
+        years.map((y) => (
+          <article class="year" data-year={y.year}>
+            <p class="year-num" aria-hidden="true">{y.year}</p>
+            <h3 class="sr-only">{y.year}</h3>
+            <div class="year-items">
+              {y.items.map((it) => (
+                <div class="y-item">
+                  <p class="y-kind">
+                    {kindLabel[it.kind][lang]}
+                    {it.period ? ` Â· ${it.period[lang]}` : ''}
+                  </p>
+                  <h4 class="y-title">{it.title[lang]}</h4>
+                  {it.org && <p class="y-org">{it.org}</p>}
+                  {it.body && (
+                    <ul>
+                      {it.body[lang].map((b) => (
+                        <li>{b}</li>
+                      ))}
+                    </ul>
+                  )}
+                  {it.tags && (
+                    <div class="y-tags">
+                      {it.tags.map((t) => (
+                        <span>{t}</span>
+                      ))}
+                    </div>
+                  )}
+                </div>
+              ))}
+            </div>
+          </article>
+        ))
+      }
+      <article class="year year-end" data-year="end">
+        <div class="y-item">
+          <p class="y-kind">{ui.experience.certs[lang]}</p>
+          <ul>
+            {certifications.map((c) => <li>{c.name} <span class="y-dim">{c.detail[lang]}</span></li>)}
+          </ul>
+        </div>
+        <div class="y-item">
+          <p class="y-kind">{ui.experience.languages[lang]}</p>
+          <ul>
+            {languages.map((l) => <li>{l.name[lang]} <span class="y-dim">{l.level[lang]}</span></li>)}
+          </ul>
+        </div>
+      </article>
+    </div>
+  </div>
+
+  <div class="years-progress" aria-hidden="true">
+    <span class="yp-label" data-label>{years[0].year}</span>
+    <div class="yp-bar"><i data-bar></i></div>
+    <span class="yp-label">{years[years.length - 1].year}</span>
+  </div>
+</section>
+

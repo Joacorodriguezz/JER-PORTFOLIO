@@ -1,0 +1,23 @@
+---
+/**
+ * Escena pineada: retrato (hero) -> gota -> ondas -> vinilo -> carrusel de proyectos.
+ * Las capas SVG las dibuja `src/scripts/scene.ts` segÃºn el scroll.
+ */
+import type { Lang } from '../data/types';
+import Hero from './Hero.astro';
+import Projects from './Projects.astro';
+
+interface Props {
+  lang: Lang;
+}
+const { lang } = Astro.props;
+---
+
+<section class="scene" data-scene data-theme="dark">
+  <Hero lang={lang} />
+  <svg class="layer-svg l-bg" data-bg aria-hidden="true" xmlns="http://www.w3.org/2000/svg"></svg>
+  <svg class="layer-svg l-rings" data-rings aria-hidden="true" xmlns="http://www.w3.org/2000/svg"></svg>
+  <svg class="layer-svg l-fx" data-fx aria-hidden="true" xmlns="http://www.w3.org/2000/svg"></svg>
+  <Projects lang={lang} />
+</section>
+

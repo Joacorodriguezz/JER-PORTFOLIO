@@ -1,0 +1,79 @@
+---
+import type { Lang } from '../data/types';
+import { stackGroups, allTech } from '../data/stack';
+import { projects } from '../data/projects';
+import { ui } from '../i18n/ui';
+
+interface Props {
+  lang: Lang;
+}
+const { lang } = Astro.props;
+
+// id de tecnologÃ­a -> nombres de proyectos (y trabajos) donde la usÃ©.
+const usage = Object.fromEntries(
+  allTech.map((tech) => {
+    const used = projects.filter((p) => p.stack.includes(tech.id)).map((p) => p.name);
+    if (tech.also) used.push(tech.also[lang]);
+    return [tech.id, used];
+  }),
+);
+const projectStacks = projects.map((p) => ({ name: p.name, stack: p.stack }));
+const row1 = allTech.slice(0, 12).map((x) => x.label);
+const row2 = allTech.slice(12, 24).map((x) => x.label);
+---
+
+<section
+  class="stack"
+  id="stack"
+  data-stack
+  data-usage={JSON.stringify(usage)}
+  data-projects={JSON.stringify(projectStacks)}
+  data-none={ui.stack.none[lang]}
+>
+  <div class="marquee" aria-hidden="true" data-marquee="-1">
+    <div class="marquee-track">
+      {row1.map((t) => <span>{t}</span>)}
+    </div>
+    <div class="marquee-track">
+      {row1.map((t) => <span>{t}</span>)}
+    </div>
+  </div>
+  <div class="marquee solid" aria-hidden="true" data-marquee="1">
+    <div class="marquee-track">
+      {row2.map((t) => <span>{t}</span>)}
+    </div>
+    <div class="marquee-track">
+      {row2.map((t) => <span>{t}</span>)}
+    </div>
+  </div>
+
+  <div class="stack-inner">
+    <div class="stack-head">
+      <h2 class="section-title split" data-split>{ui.stack.title[lang]}</h2>
+      <p class="section-sub">{ui.stack.hint[lang]}</p>
+    </div>
+    <div class="groups" data-groups>
+      {
+        stackGroups.map((g) => (
+          <div class="group">
+            <h3>{g.title[lang]}</h3>
+            <ul>
+              {g.items.map((it) => (
+                <li>
+                  <button type="button" class="tech" data-tech={it.id} data-label={it.label}>
+                    {it.label}
+                  </button>
+                </li>
+              ))}
+            </ul>
+          </div>
+        ))
+      }
+    </div>
+    <div class="stack-panel" aria-live="polite" data-panel>
+      <span class="lbl">{ui.stack.usedIn[lang]}:</span>
+      <span class="none">{ui.stack.hint[lang]}</span>
+    </div>
+  </div>
+</section>
+

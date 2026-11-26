@@ -1,0 +1,30 @@
+---
+import type { Lang } from '../data/types';
+import { SITE } from '../data/site';
+import { ui } from '../i18n/ui';
+
+interface Props {
+  lang: Lang;
+}
+const { lang } = Astro.props;
+const links = [
+  { href: '#proyectos', label: ui.nav.projects[lang] },
+  { href: '#experiencia', label: ui.nav.experience[lang] },
+  { href: '#stack', label: ui.nav.stack[lang] },
+  { href: '#contacto', label: ui.nav.contact[lang] },
+];
+---
+
+<header class="nav" data-theme="dark">
+  <a class="nav-logo" href="#inicio" aria-label={SITE.name}>{SITE.initials}</a>
+  <nav aria-label={ui.nav.label[lang]}>
+    <ul class="nav-links">
+      {links.map((l) => <li><a href={l.href}>{l.label}</a></li>)}
+    </ul>
+  </nav>
+  <div class="lang" role="group" aria-label={ui.nav.langLabel[lang]}>
+    <a href="/" hreflang="es" aria-current={lang === 'es' ? 'true' : undefined}>ES</a>
+    <a href="/en/" hreflang="en" aria-current={lang === 'en' ? 'true' : undefined}>EN</a>
+  </div>
+</header>
+

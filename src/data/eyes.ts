@@ -1,0 +1,30 @@
+// Generado por tools/build-eyes.mjs a partir del render de src/assets/retrato.svg. No editar a mano.
+export interface EyeShape {
+  id: 'a' | 'b';
+  cx: number;
+  cy: number;
+  /** Silueta exacta de la pupila original (con su brillo), relativa al centro. */
+  shape: string;
+  /** Misma silueta sin la franja pegada al párpado: sirve para taparla en blanco. */
+  cover: string;
+  /** Zona bajo el párpado donde la pupila puede moverse, relativa al centro. */
+  clip: string;
+}
+export const eyeShapes: EyeShape[] = [
+  {
+    "id": "a",
+    "cx": 861,
+    "cy": 855,
+    "shape": "M-9 -47h12v1h-12zM-15 -46h24v1h-24zM-19 -45h32v1h-32zM-22 -44h38v1h-38zM-25 -43h44v1h-44zM-28 -42h50v1h-50zM-30 -41h54v1h-54zM-32 -40h58v1h-58zM-32 -39h60v1h-60zM-32 -38h62v1h-62zM-32 -37h6v1h-6zM-21 -37h42v1h-42zM22 -37h9v1h-9zM-32 -36h4v1h-4zM-22 -36h43v1h-43zM26 -36h6v1h-6zM-23 -35h45v1h-45zM29 -35h3v1h-3zM-24 -34h47v1h-47zM-25 -33h48v1h-48zM-26 -32h49v1h-49zM-26 -31h50v1h-50zM-27 -30h51v1h-51zM-27 -29h50v1h-50zM-28 -28h49v1h-49zM-28 -27h47v1h-47zM-28 -26h46v1h-46zM-28 -25h44v1h-44zM-29 -24h44v1h-44zM-29 -23h43v1h-43zM-29 -22h42v1h-42zM-29 -21h41v1h-41zM-30 -20h41v1h-41zM-30 -19h40v1h-40zM-31 -18h40v1h-40zM-31 -17h39v2h-39zM-31 -15h38v2h-38zM-31 -13h37v1h-37zM-32 -12h38v1h-38zM-32 -11h39v1h-39zM-32 -10h40v1h-40zM-32 -9h41v1h-41zM28 -9h2v1h-2zM-32 -8h42v1h-42zM23 -8h8v1h-8zM-32 -7h63v2h-63zM-32 -5h64v13h-64zM-31 8h62v5h-62zM-31 13h61v1h-61zM-30 14h60v2h-60zM-29 16h59v1h-59zM-29 17h58v3h-58zM-28 20h57v1h-57zM-28 21h56v1h-56zM-27 22h55v2h-55zM-26 24h53v2h-53zM-25 26h51v1h-51zM-25 27h50v1h-50zM-24 28h49v1h-49zM-23 29h47v1h-47zM-22 30h46v1h-46zM-21 31h44v1h-44zM-20 32h42v1h-42zM-19 33h40v1h-40zM-18 34h38v1h-38zM-17 35h36v1h-36zM-16 36h32v1h-32zM-14 37h29v1h-29zM-12 38h26v1h-26zM-11 39h24v1h-24zM-8 40h17v1h-17zM-5 41h12v1h-12z",
+    "cover": "M-9 -42h12v1h-12zM-15 -41h24v1h-24zM-19 -40h32v1h-32zM-22 -39h38v1h-38zM-25 -38h44v1h-44zM-28 -37h2v1h-2zM-21 -37h42v1h-42zM-30 -36h2v1h-2zM-22 -36h43v1h-43zM-23 -35h45v1h-45zM-24 -34h47v1h-47zM-25 -33h48v1h-48zM-26 -32h49v1h-49zM-26 -31h50v1h-50zM-27 -30h51v1h-51zM-27 -29h50v1h-50zM-28 -28h49v1h-49zM-28 -27h47v1h-47zM-28 -26h46v1h-46zM-28 -25h44v1h-44zM-29 -24h44v1h-44zM-29 -23h43v1h-43zM-29 -22h42v1h-42zM-29 -21h41v1h-41zM-30 -20h41v1h-41zM-30 -19h40v1h-40zM-31 -18h40v1h-40zM-31 -17h39v2h-39zM-31 -15h38v2h-38zM-31 -13h37v1h-37zM-32 -12h38v1h-38zM-32 -11h39v1h-39zM-32 -10h40v1h-40zM-32 -9h41v1h-41zM28 -9h2v1h-2zM-32 -8h42v1h-42zM23 -8h8v1h-8zM-32 -7h63v2h-63zM-32 -5h64v13h-64zM-31 8h62v5h-62zM-31 13h61v1h-61zM-30 14h60v2h-60zM-29 16h59v1h-59zM-29 17h58v3h-58zM-28 20h57v1h-57zM-28 21h56v1h-56zM-27 22h55v2h-55zM-26 24h53v2h-53zM-25 26h51v1h-51zM-25 27h50v1h-50zM-24 28h49v1h-49zM-23 29h47v1h-47zM-22 30h46v1h-46zM-21 31h44v1h-44zM-20 32h42v1h-42zM-19 33h40v1h-40zM-18 34h38v1h-38zM-17 35h36v1h-36zM-16 36h32v1h-32zM-14 37h29v1h-29zM-12 38h26v1h-26zM-11 39h24v1h-24zM-8 40h17v1h-17zM-5 41h12v1h-12z",
+    "clip": "M-66 -11.8L-60 -18.1L-54 -23.8L-48 -28.8L-42 -33.2L-36 -37.0L-30 -40.1L-24 -42.6L-18 -44.5L-12 -45.7L-6 -46.3L0 -46.2L6 -45.6L12 -44.2L18 -42.3L24 -39.7L30 -36.5L36 -32.6L42 -28.1L48 -22.9L54 -17.2L60 -10.8L66 -3.7L66 80L-66 80Z"
+  },
+  {
+    "id": "b",
+    "cx": 1155,
+    "cy": 847,
+    "shape": "M0 -47h7v1h-7zM-7 -46h22v1h-22zM-12 -45h31v1h-31zM-15 -44h37v1h-37zM-18 -43h43v1h-43zM-20 -42h47v1h-47zM-22 -41h51v1h-51zM-24 -40h55v1h-55zM-26 -39h59v1h-59zM-28 -38h61v1h-61zM-30 -37h63v1h-63zM-31 -36h53v1h-53zM26 -36h7v1h-7zM-32 -35h7v1h-7zM-22 -35h45v1h-45zM30 -35h3v1h-3zM-32 -34h5v1h-5zM-23 -34h47v1h-47zM32 -34h1v1h-1zM-32 -33h3v1h-3zM-24 -33h49v1h-49zM-25 -32h50v1h-50zM-26 -31h52v2h-52zM-27 -29h53v1h-53zM-27 -28h54v2h-54zM-28 -26h55v1h-55zM-28 -25h56v1h-56zM-28 -24h55v1h-55zM-28 -23h50v1h-50zM-29 -22h49v1h-49zM-29 -21h47v1h-47zM-29 -20h45v1h-45zM-30 -19h44v1h-44zM-30 -18h43v1h-43zM-30 -17h42v1h-42zM-30 -16h41v1h-41zM-30 -15h40v1h-40zM-30 -14h39v1h-39zM-31 -13h39v2h-39zM-31 -11h38v3h-38zM-32 -8h40v1h-40zM-32 -7h41v1h-41zM-32 -6h42v1h-42zM-32 -5h45v1h-45zM-32 -4h46v1h-46zM-32 -3h51v1h-51zM-32 -2h63v1h-63zM-32 -1h64v1h-64zM-32 0h65v5h-65zM-31 5h63v6h-63zM-30 11h62v2h-62zM-30 13h61v3h-61zM-29 16h60v1h-60zM-29 17h59v3h-59zM-28 20h58v1h-58zM-28 21h57v2h-57zM-27 23h56v1h-56zM-27 24h55v1h-55zM-26 25h54v1h-54zM-26 26h53v1h-53zM-25 27h51v1h-51zM-24 28h50v1h-50zM-23 29h48v1h-48zM-22 30h47v1h-47zM-21 31h45v1h-45zM-21 32h44v1h-44zM-20 33h42v1h-42zM-19 34h40v1h-40zM-18 35h38v1h-38zM-17 36h36v1h-36zM-16 37h34v1h-34zM-14 38h31v1h-31zM-12 39h27v1h-27zM-11 40h24v1h-24zM-8 41h19v1h-19zM-5 42h11v1h-11z",
+    "cover": "M0 -42h7v1h-7zM-7 -41h22v1h-22zM-12 -40h31v1h-31zM-15 -39h37v1h-37zM-18 -38h43v1h-43zM-20 -37h47v1h-47zM-22 -36h44v1h-44zM26 -36h3v1h-3zM-22 -35h45v1h-45zM30 -35h1v1h-1zM-23 -34h47v1h-47zM32 -34h1v1h-1zM-24 -33h49v1h-49zM-25 -32h50v1h-50zM-26 -31h52v2h-52zM-27 -29h53v1h-53zM-27 -28h54v2h-54zM-28 -26h55v1h-55zM-28 -25h56v1h-56zM-28 -24h55v1h-55zM-28 -23h50v1h-50zM-29 -22h49v1h-49zM-29 -21h47v1h-47zM-29 -20h45v1h-45zM-30 -19h44v1h-44zM-30 -18h43v1h-43zM-30 -17h42v1h-42zM-30 -16h41v1h-41zM-30 -15h40v1h-40zM-30 -14h39v1h-39zM-31 -13h39v2h-39zM-31 -11h38v3h-38zM-32 -8h40v1h-40zM-32 -7h41v1h-41zM-32 -6h42v1h-42zM-32 -5h45v1h-45zM-32 -4h46v1h-46zM-32 -3h51v1h-51zM-32 -2h63v1h-63zM-32 -1h64v1h-64zM-32 0h65v5h-65zM-31 5h63v6h-63zM-30 11h62v2h-62zM-30 13h61v3h-61zM-29 16h60v1h-60zM-29 17h59v3h-59zM-28 20h58v1h-58zM-28 21h57v2h-57zM-27 23h56v1h-56zM-27 24h55v1h-55zM-26 25h54v1h-54zM-26 26h53v1h-53zM-25 27h51v1h-51zM-24 28h50v1h-50zM-23 29h48v1h-48zM-22 30h47v1h-47zM-21 31h45v1h-45zM-21 32h44v1h-44zM-20 33h42v1h-42zM-19 34h40v1h-40zM-18 35h38v1h-38zM-17 36h36v1h-36zM-16 37h34v1h-34zM-14 38h31v1h-31zM-12 39h27v1h-27zM-11 40h24v1h-24zM-8 41h19v1h-19zM-5 42h11v1h-11z",
+    "clip": "M-66 -2.0L-60 -9.4L-54 -16.0L-48 -22.0L-42 -27.3L-36 -32.0L-30 -36.0L-24 -39.3L-18 -42.0L-12 -44.0L-6 -45.4L0 -46.0L6 -46.0L12 -45.4L18 -44.0L24 -42.1L30 -39.4L36 -36.1L42 -32.1L48 -27.4L54 -22.1L60 -16.1L66 -9.5L66 80L-66 80Z"
+  }
+];

@@ -1,0 +1,21 @@
+// Dibuja subpaths elegidos del retrato en colores para identificarlos. Uso: node tools/debug-parts.mjs 84,90,91 out.png [x y w h]
+import fs from 'node:fs';
+import path from 'node:path';
+import { pathToFileURL } from 'node:url';
+import { createRequire } from 'node:module';
+const require = createRequire(import.meta.url);
+const { chromium } = require('playwright');
+const [, , ids, out, ...vb] = process.argv;
+const s = fs.readFileSync('src/assets/retrato.svg', 'utf8');
+const d = s.match(/ d="([^"]+)"/)[1];
+const subs = d.split(/(?=M)/).map((x) => x.trim()).filter(Boolean);
+const hi = ids.split(',').map(Number);
+const box = vb.length ? vb.join(' ') : '700 700 620 440';
+const html = `<html><body style="margin:0"><svg width="1400" height="1000" viewBox="${box}"><rect x="0" y="0" width="2048" height="2048" fill="#000"/><path fill="#fff" fill-rule="evenodd" d="${d}"/>${hi.map((i, k) => `<path fill="hsl(${k * 41},100%,50%)" d="${subs[i]}"/>`).join('')}</svg></body></html>`;
+fs.writeFileSync('tools/_tmp.html', html);
+const b = await chromium.launch({ channel: 'chrome' });
+const p = await b.newPage({ viewport: { width: 1400, height: 1000 } });
+await p.goto(pathToFileURL(path.resolve('tools/_tmp.html')).href);
+await p.screenshot({ path: out });
+fs.unlinkSync('tools/_tmp.html');
+await b.close();

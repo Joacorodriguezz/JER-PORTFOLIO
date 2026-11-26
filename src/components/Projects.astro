@@ -1,0 +1,81 @@
+---
+import type { Lang } from '../data/types';
+import { projects } from '../data/projects';
+import { techLabel } from '../data/stack';
+import { ui } from '../i18n/ui';
+
+interface Props {
+  lang: Lang;
+}
+const { lang } = Astro.props;
+const pad = (n: number) => String(n).padStart(2, '0');
+---
+
+<section class="projects" id="proyectos" data-projects>
+  <div class="projects-head">
+    <h2 class="section-title split" data-split>{ui.projects.title[lang]}</h2>
+    <p class="projects-sub">{ui.projects.sub[lang]}</p>
+  </div>
+
+  <div class="disc" data-disc>
+    {
+      projects.map((p, i) => (
+        <article class="card" data-card={i} aria-label={p.name}>
+          <div class="card-media">
+            {p.media.type === 'image' && (
+              <img src={p.media.src} alt={p.media.alt[lang]} loading="lazy" width="1440" height="900" />
+            )}
+            {p.media.type === 'video' && (
+              <video src={p.media.src} poster={p.media.poster} autoplay muted loop playsinline aria-label={p.media.alt[lang]} />
+            )}
+            {p.media.type === 'placeholder' && (
+              <div class="media-ph">
+                <svg viewBox="0 0 48 48" fill="none" stroke="currentColor" stroke-width="1.5" aria-hidden="true">
+                  <circle cx="24" cy="24" r="21" />
+                  <path d="M20 16l13 8-13 8z" />
+                </svg>
+                <span>{p.media.label[lang]}</span>
+              </div>
+            )}
+          </div>
+          <div class="card-body">
+            <p class="card-badge">{p.badge[lang]}</p>
+            <h3 class="card-title">{p.name}</h3>
+            <div>
+              <p class="card-label">{ui.projects.problem[lang]}</p>
+              <p class="card-text">{p.problem[lang]}</p>
+            </div>
+            <div>
+              <p class="card-label">{ui.projects.role[lang]}</p>
+              <p class="card-text">{p.role[lang]}</p>
+            </div>
+            <ul class="chips">
+              {[...p.stack.map(techLabel), ...(p.extra ?? [])].map((c) => <li>{c}</li>)}
+            </ul>
+            {p.note && <p class="card-note">{p.note[lang]}</p>}
+            <div class="card-links">
+              {p.links.map((l) => (
+                <a class="btn" href={l.href} target="_blank" rel="noopener noreferrer">
+                  {l.label[lang]} <span aria-hidden="true">â†—</span>
+                </a>
+              ))}
+            </div>
+          </div>
+        </article>
+      ))
+    }
+  </div>
+
+  <div class="projects-ui">
+    <span class="projects-count" data-count>01 / {pad(projects.length)}</span>
+    <span class="projects-hint">{ui.projects.hint[lang]}</span>
+    <div class="dots">
+      {
+        projects.map((p, i) => (
+          <button type="button" data-dot={i} aria-label={`${ui.projects.goTo[lang]}: ${p.name}`}></button>
+        ))
+      }
+    </div>
+  </div>
+</section>
+
