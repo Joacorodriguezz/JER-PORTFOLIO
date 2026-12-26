@@ -1,0 +1,16 @@
+---
+/** Prototipo 3D "Bloques": un campo de bloques que forma el nombre y se rearma como cada proyecto. */
+import Showcase from '../components/proto/Showcase.astro';
+---
+
+<Showcase title="Bloques" path="/prototipo-3d">
+    <section class="bq-work bq-years" data-panel data-relief="years" data-bg="#3b0f3f" style="--bg:#3b0f3f;--fg:#ffffff">
+      <h2>De 2022 a hoy</h2>
+      <p>Empecé con un bootcamp, pasé por soporte IT y hoy desarrollo software en Kondor mientras curso Ingeniería en Sistemas.</p>
+    </section>
+  <Fragment slot="script">
+    <script>
+      import '../scripts/bloques/main.ts';
+    </script>
+  </Fragment>
+</Showcase>

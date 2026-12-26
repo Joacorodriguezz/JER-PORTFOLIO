@@ -1,6 +1,6 @@
 ---
 /**
- * Experiencia y educaciÃ³n como una tira horizontal de aÃ±os gigantes.
+ * Experiencia y educación como una tira horizontal de años gigantes.
  * Recibe los datos por props (`years` en src/data/experience.ts).
  */
 import type { Lang } from '../data/types';
@@ -18,7 +18,7 @@ const kindLabel = {
   work: { es: 'Trabajo', en: 'Work' },
   edu: { es: 'Estudio', en: 'Study' },
   award: { es: 'Logro', en: 'Award' },
-  cert: { es: 'CertificaciÃ³n', en: 'Certification' },
+  cert: { es: 'Certificación', en: 'Certification' },
   end: { es: 'Cierre', en: 'Wrap-up' },
 };
 ---
@@ -41,7 +41,7 @@ const kindLabel = {
                 <div class="y-item">
                   <p class="y-kind">
                     {kindLabel[it.kind][lang]}
-                    {it.period ? ` Â· ${it.period[lang]}` : ''}
+                    {it.period ? ` · ${it.period[lang]}` : ''}
                   </p>
                   <h4 class="y-title">{it.title[lang]}</h4>
                   {it.org && <p class="y-org">{it.org}</p>}

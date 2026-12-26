@@ -79,7 +79,7 @@ export function initStack() {
     onEnter: () => gsap.to(titleChars, { yPercent: 0, duration: 0.9, ease: 'power4.out', stagger: 0.03 }),
   });
 
-  // Entrada escalonada de las tecnologÃ­as.
+  // Entrada escalonada de las tecnologías.
   gsap.set(techs, { opacity: 0, y: 24 });
   ScrollTrigger.create({
     trigger: groups,
@@ -96,7 +96,7 @@ export function initStack() {
       }),
   });
 
-  // Marquee: va con el scroll y cambia de velocidad segÃºn quÃ© tan rÃ¡pido se scrollea.
+  // Marquee: va con el scroll y cambia de velocidad según qué tan rápido se scrollea.
   section.querySelectorAll<HTMLElement>('[data-marquee]').forEach((row) => {
     const dir = Number(row.dataset.marquee);
     const tracks = row.querySelectorAll<HTMLElement>('.marquee-track');

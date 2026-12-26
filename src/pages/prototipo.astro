@@ -1,0 +1,175 @@
+---
+/**
+ * Prototipo "A medias": el retrato y los proyectos arrancan sin terminar y la tinta los completa.
+ * Vive en su propia ruta para poder compararlo con la home actual.
+ */
+import '@fontsource-variable/archivo/wdth.css';
+import '@fontsource/space-mono/400.css';
+import '../styles/global.css';
+import '../styles/prototipo.css';
+import Portrait from '../components/Portrait.astro';
+import { ui } from '../i18n/ui';
+import { projects } from '../data/projects';
+
+const fisture = projects.find((p) => p.id === 'fisture')!;
+const steps = [
+  { name: 'Boceto', text: 'Cargar a mano los partidos de tus equipos en el calendario es un fastidio. De ahí salió la idea.' },
+  { name: 'Wireframe', text: 'Elegís tus equipos una sola vez. Fisture carga cada partido y lo corrige si lo reprograman.' },
+  { name: 'Código', text: 'Un mismo usuario y un mismo partido dan siempre el mismo id. Así, sincronizar de nuevo no duplica eventos.' },
+  { name: 'Terminado', text: 'Lo armé de punta a punta: la web, el backend en Cloudflare Workers, el login con Google y Microsoft, y los tests.' },
+];
+// Fragmento real de Fisture: src/lib/calendar/event-id.ts
+const code = `export async function fistureEventId(
+  userId: string,
+  matchId: string,
+): Promise<string> {
+  // El separador evita que ("ab","c") y ("a","bc")
+  // produzcan el mismo hash
+  const datos = new TextEncoder().encode(\`\${userId}:\${matchId}\`);
+  const hash = await crypto.subtle.digest("SHA-256", datos);
+  const hex = Array.from(new Uint8Array(hash), (b) =>
+    b.toString(16).padStart(2, "0")).join("");
+  return \`fa\${hex.slice(0, 40)}\`;
+}`.split('\n');
+---
+
+<!doctype html>
+<html lang="es">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <meta name="robots" content="noindex" />
+    <title>Prototipo · {ui.meta.title.es}</title>
+    <link rel="icon" type="image/svg+xml" href="/favicon.svg" />
+    <script is:inline>
+      var d = document.documentElement;
+      d.classList.add('js');
+      // Igual que la home: animado por defecto, quieto con ?motion=reduce.
+      if (/motion=reduce/.test(location.search)) d.classList.add('reduce');
+    </script>
+  </head>
+  <body>
+    <header class="pt-nav">
+      <a href="#inicio" class="pt-logo" aria-label="Joaquín Rodríguez, inicio">JR</a>
+      <nav>
+        <a class="pt-still" href="?motion=reduce">Quitar animaciones</a>
+        <a class="pt-moving" href="/prototipo">Ver con animaciones</a>
+        <a href="/">Versión actual</a>
+      </nav>
+    </header>
+    <main>
+      <div class="pt-track" id="inicio" data-track>
+        <div class="pt-stage">
+          <section class="pt-hero" data-hero>
+            <div class="pt-face" data-face>
+              <Portrait defs uid="pt" label={ui.hero.portraitAlt.es} />
+              <canvas data-cover aria-hidden="true"></canvas>
+            </div>
+            <div class="pt-copy">
+              <h1 class="pt-title" data-title>{ui.hero.phrase.es}</h1>
+              <div class="pt-who">
+                <p class="pt-name">{ui.hero.name.es}</p>
+                <p>Desarrollador de software en La Plata, Argentina</p>
+                <a class="pt-cta" href="#fisture" data-goto>Ver proyectos</a>
+              </div>
+            </div>
+            <p class="pt-status" data-status>Pasá el cursor para terminarme</p>
+          </section>
+
+          <svg class="pt-drop" data-drop aria-hidden="true"><path fill="#e0402b"></path></svg>
+          <div class="pt-red" data-red aria-hidden="true"></div>
+
+          <section class="pt-project" id="fisture" data-project aria-label="Fisture">
+            <div class="pt-flood" data-flood aria-hidden="true"></div>
+            <div class="pt-info">
+              <h2>Fisture</h2>
+              <ol class="pt-steps">
+                {steps.map((s) => (
+                  <li data-step>
+                    <h3>{s.name}</h3>
+                    <p>{s.text}</p>
+                  </li>
+                ))}
+              </ol>
+              <p class="pt-links" data-links>
+                {fisture.links.map((l) => (
+                  <a href={l.href} target="_blank" rel="noopener noreferrer">{l.kind === 'demo' ? 'Abrir Fisture' : 'Ver el código'}</a>
+                ))}
+              </p>
+            </div>
+
+            <div class="pt-frame" data-frame>
+              <svg class="pt-layer pt-sketch" data-sketch viewBox="0 0 1440 900" role="img" aria-label="Boceto de la home de Fisture, recreado">
+                <defs>
+                  {[1, 2, 3].map((n) => (
+                    <filter id={`boil-${n}`} x="-2%" y="-2%" width="104%" height="104%">
+                      <feTurbulence type="fractalNoise" baseFrequency="0.012" numOctaves="2" seed={n * 7} />
+                      <feDisplacementMap in="SourceGraphic" scale="16" />
+                    </filter>
+                  ))}
+                </defs>
+                <g data-boil fill="none" stroke="#000" stroke-width="5" stroke-linecap="round" stroke-linejoin="round">
+                  <path d="M20 34H1424M16 98H1420M22 30V100M1418 32V102" />
+                  <path d="M156 84L172 50H200M164 68H192M208 84L218 50M240 52C214 48 218 70 234 68S236 90 222 82M250 84L262 50M250 52H276" stroke-width="8" />
+                  <path d="M298 68q8-12 14 0t12 0M348 68q9-12 16 0t16 0 16 0M436 68q8-12 14 0t14 0M496 68q9-12 16 0t16 0 16 0 16 0" />
+                  <path d="M912 48H1130V86H910V46M1164 46H1288V88H1162V44" />
+                  <circle cx="934" cy="64" r="8" /><path d="M940 71L950 80" />
+                  <path d="M152 262L172 190L186 262L206 190L222 262L244 190L262 262L282 190L302 262L322 190L346 262L366 190L388 262L410 190L432 262L456 190L478 262L500 190L522 262" stroke-width="11" />
+                  <path d="M154 346L176 274L194 346L216 274L238 346L260 274L282 346L306 274L328 346L350 274L374 346L398 274L420 346L444 274L468 346L490 274L514 346L538 274L560 346L590 274" stroke-width="11" />
+                  <path d="M154 432L178 360L198 432L222 360L244 432L268 360L292 432L316 360L340 432L364 360L388 432L412 360L438 432L462 360L486 432L512 360L536 432L562 360L588 432L614 360L640 432L676 360" stroke-width="11" />
+                  <path d="M152 460H872M156 484q14-12 26 0t26 0 26 0 26 0 26 0 26 0 26 0 26 0 26 0 26 0 26 0 26 0 26 0 26 0 26 0M154 512q14-12 26 0t26 0 26 0 26 0 26 0 26 0 26 0 26 0 26 0 26 0" />
+                  <path d="M152 562H328V608H150V560M344 562H540V608H342V560M194 586H280M286 578L296 586L286 594M376 586H506" />
+                  <path d="M960 250H1270V520H958V248M960 306H1270M1022 230V268M1206 230V268M1038 308V518M1114 308V518M1192 308V518M960 376H1268M960 448H1268" />
+                  <circle cx="1153" cy="412" r="25" stroke-width="6" /><path d="M1153 400L1164 408L1160 421H1146L1142 408ZM1153 400V388M1164 408L1176 404M1160 421L1167 433M1146 421L1139 433M1142 408L1130 404" stroke-width="3" />
+                  <path d="M700 330C780 240 850 260 926 348M926 348L892 340M926 348L932 312" stroke-width="7" />
+                  <path d="M152 712H515M538 712H900M925 712H1288" stroke-width="7" />
+                  <path d="M154 740h22v32h-22v-34M192 746V772M540 740h22v32h-22v-34M576 742h16l-14 30h16M927 740h22v32h-22v-34M964 742h16l-8 12q14 4 4 16l-12 2" />
+                  <path d="M154 806q12-10 22 0t22 0 22 0 22 0 22 0 22 0 22 0M154 834q12-10 22 0t22 0 22 0 22 0 22 0M540 806q12-10 22 0t22 0 22 0 22 0 22 0 22 0 22 0M540 834q12-10 22 0t22 0 22 0 22 0M926 806q12-10 22 0t22 0 22 0 22 0 22 0 22 0 22 0M926 834q12-10 22 0t22 0 22 0" />
+                </g>
+              </svg>
+
+              <div class="pt-layer pt-ink" data-ink></div>
+              <svg class="pt-layer pt-wire" data-layer viewBox="0 0 1440 900" role="img" aria-label="Wireframe de la home de Fisture, recreado">
+                <rect width="1440" height="900" fill="#fff" />
+                <rect width="1440" height="34" fill="#bdbdbd" /><rect y="34" width="1440" height="64" fill="#d9d9d9" />
+                <g fill="#fff" stroke="#000" stroke-width="2">
+                  <rect x="152" y="46" width="114" height="40" /><rect x="912" y="46" width="218" height="40" /><rect x="1163" y="46" width="124" height="40" />
+                  <rect x="152" y="138" width="110" height="26" /><rect x="152" y="184" width="540" height="252" /><path d="M152 184L692 436M692 184L152 436" stroke="#bdbdbd" />
+                  <rect x="152" y="561" width="176" height="48" fill="#000" /><rect x="344" y="561" width="197" height="48" />
+                  <circle cx="1222" cy="374" r="68" />
+                  <rect x="152" y="712" width="363" height="160" /><rect x="538" y="712" width="363" height="160" /><rect x="925" y="712" width="363" height="160" />
+                </g>
+                <g fill="#bdbdbd"><rect x="152" y="472" width="650" height="16" /><rect x="152" y="502" width="560" height="16" /></g>
+                <g font-family="Archivo Variable, sans-serif" font-size="19" font-weight="600" fill="#000">
+                  <text x="180" y="72">Logo</text><text x="298" y="72">Hoy</text><text x="348" y="72">Partidos</text><text x="436" y="72">Ligas</text><text x="496" y="72">Calendario</text>
+                  <text x="930" y="72">Buscar equipo</text><text x="1194" y="72">Entrar</text>
+                  <g font-size="26"><rect x="296" y="286" width="252" height="48" fill="#fff" /><text x="312" y="319">Título: qué resuelve</text></g>
+                  <text x="180" y="591" fill="#fff">Empezar gratis</text><text x="368" y="591">Partidos de hoy</text>
+                  <text x="1197" y="381">Gratis</text>
+                  <text x="176" y="752">Sincronización</text><text x="562" y="752">Ligas y copas</text><text x="949" y="752">Recordatorios</text>
+                </g>
+              </svg>
+
+              <div class="pt-layer pt-ink" data-ink></div>
+              <div class="pt-layer pt-code" data-layer>
+                <p>src/lib/calendar/event-id.ts</p>
+                <pre><code>{code.map((l) => <span class={/^\s*\/\//.test(l) ? 'c' : undefined}>{l + '\n'}</span>)}</code></pre>
+              </div>
+
+              <div class="pt-layer pt-ink pt-ink-red" data-ink></div>
+              <img class="pt-layer" data-layer src="/shots/fisture.png" width="1440" height="900" alt="Home de Fisture terminada" />
+            </div>
+            <p class="pt-note" data-note>Boceto y wireframe recreados a partir del sitio final.</p>
+          </section>
+        </div>
+      </div>
+      <section class="pt-end">
+        <h2>Hasta acá llega el prototipo.</h2>
+        <p>Los demás proyectos seguirían el mismo recorrido, cada uno con su color.</p>
+      </section>
+    </main>
+    <script>
+      import '../scripts/prototipo/main.ts';
+    </script>
+  </body>
+</html>

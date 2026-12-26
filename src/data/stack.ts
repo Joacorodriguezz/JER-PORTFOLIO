@@ -3,7 +3,7 @@ import type { L } from './types';
 export interface StackItem {
   id: string;
   label: string;
-  /** DÃ³nde lo usÃ© fuera de los proyectos del disco (trabajo, cursos). */
+  /** Dónde lo usé fuera de los proyectos del disco (trabajo, cursos). */
   also?: L<string>;
 }
 export interface StackGroup {
@@ -64,7 +64,7 @@ export const stackGroups: StackGroup[] = [
         id: 'claudecode',
         label: 'Claude Code',
         also: {
-          es: 'CertificaciÃ³n Claude Code in Action',
+          es: 'Certificación Claude Code in Action',
           en: 'Claude Code in Action certification',
         },
       },

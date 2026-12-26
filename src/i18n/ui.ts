@@ -1,15 +1,15 @@
 import type { L } from '../data/types';
 
-/** Textos de interfaz (menÃº, tÃ­tulos, etiquetas). */
+/** Textos de interfaz (menú, títulos, etiquetas). */
 export const ui = {
   meta: {
     title: {
-      es: 'JoaquÃ­n RodrÃ­guez Â· Desarrollador de software',
-      en: 'JoaquÃ­n RodrÃ­guez Â· Software developer',
+      es: 'Joaquín Rodríguez · Desarrollador de software',
+      en: 'Joaquín Rodríguez · Software developer',
     },
     description: {
-      es: 'Portfolio de JoaquÃ­n RodrÃ­guez, desarrollador de software y estudiante de IngenierÃ­a en Sistemas en La Plata, Argentina.',
-      en: 'Portfolio of JoaquÃ­n RodrÃ­guez, software developer and Systems Engineering student in La Plata, Argentina.',
+      es: 'Portfolio de Joaquín Rodríguez, desarrollador de software y estudiante de Ingeniería en Sistemas en La Plata, Argentina.',
+      en: 'Portfolio of Joaquín Rodríguez, software developer and Systems Engineering student in La Plata, Argentina.',
     },
   },
   nav: {
@@ -17,41 +17,41 @@ export const ui = {
     experience: { es: 'Experiencia', en: 'Experience' },
     stack: { es: 'Stack', en: 'Stack' },
     contact: { es: 'Contacto', en: 'Contact' },
-    label: { es: 'NavegaciÃ³n principal', en: 'Main navigation' },
+    label: { es: 'Navegación principal', en: 'Main navigation' },
     langLabel: { es: 'Idioma', en: 'Language' },
   },
   hero: {
     phrase: {
       es: 'Estudio sistemas, desarrollo software y no dejo las cosas a medias.',
-      en: 'I study systems, I build software and I donâ€™t leave things half done.',
+      en: 'I study systems, I build software and I don’t leave things half done.',
     },
-    name: { es: 'JoaquÃ­n RodrÃ­guez', en: 'JoaquÃ­n RodrÃ­guez' },
+    name: { es: 'Joaquín Rodríguez', en: 'Joaquín Rodríguez' },
     role: {
-      es: 'Desarrollador de software Â· La Plata, Argentina',
-      en: 'Software developer Â· La Plata, Argentina',
+      es: 'Desarrollador de software · La Plata, Argentina',
+      en: 'Software developer · La Plata, Argentina',
     },
-    scroll: { es: 'ScrolleÃ¡', en: 'Scroll' },
+    scroll: { es: 'Scrolleá', en: 'Scroll' },
     hint: { es: 'Hacele click a la cara.', en: 'Click the face.' },
     portraitAlt: {
-      es: 'Retrato en blanco y negro de JoaquÃ­n RodrÃ­guez',
-      en: 'Black and white portrait of JoaquÃ­n RodrÃ­guez',
+      es: 'Retrato en blanco y negro de Joaquín Rodríguez',
+      en: 'Black and white portrait of Joaquín Rodríguez',
     },
   },
   projects: {
     title: { es: 'Proyectos', en: 'Projects' },
     sub: {
-      es: 'Lo que construÃ­ y quÃ© hice en cada uno.',
+      es: 'Lo que construí y qué hice en cada uno.',
       en: 'What I built and what I did on each one.',
     },
-    problem: { es: 'QuÃ© resuelve', en: 'What it solves' },
-    role: { es: 'QuÃ© hice', en: 'What I did' },
-    hint: { es: 'ScrolleÃ¡ para girar el disco', en: 'Scroll to spin the disc' },
+    problem: { es: 'Qué resuelve', en: 'What it solves' },
+    role: { es: 'Qué hice', en: 'What I did' },
+    hint: { es: 'Scrolleá para girar el disco', en: 'Scroll to spin the disc' },
     goTo: { es: 'Ir al proyecto', en: 'Go to project' },
   },
   experience: {
     title: { es: 'Experiencia', en: 'Experience' },
     sub: {
-      es: 'Mi recorrido, aÃ±o por aÃ±o.',
+      es: 'Mi recorrido, año por año.',
       en: 'My path, year by year.',
     },
     window: { es: 'joaquin@portfolio: ~/experiencia', en: 'joaquin@portfolio: ~/experience' },
@@ -63,19 +63,19 @@ export const ui = {
   stack: {
     title: { es: 'Stack', en: 'Stack' },
     hint: {
-      es: 'PasÃ¡ el mouse o tocÃ¡ una tecnologÃ­a para ver dÃ³nde la usÃ©.',
+      es: 'Pasá el mouse o tocá una tecnología para ver dónde la usé.',
       en: 'Hover or tap a technology to see where I used it.',
     },
     usedIn: { es: 'Usado en', en: 'Used in' },
     none: {
-      es: 'TodavÃ­a no estÃ¡ en ningÃºn proyecto de esta pÃ¡gina.',
+      es: 'Todavía no está en ningún proyecto de esta página.',
       en: 'It is not in any project on this page yet.',
     },
   },
   contact: {
-    title: { es: 'Hablemos.', en: 'Letâ€™s talk.' },
+    title: { es: 'Hablemos.', en: 'Let’s talk.' },
     lead: {
-      es: 'Si tenÃ©s un proyecto o querÃ©s charlar, escribime.',
+      es: 'Si tenés un proyecto o querés charlar, escribime.',
       en: 'If you have a project or just want to chat, write to me.',
     },
     cv: { es: 'Descargar CV', en: 'Download CV' },

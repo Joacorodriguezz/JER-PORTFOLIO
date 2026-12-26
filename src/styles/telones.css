@@ -1,0 +1,8 @@
+/* Prototipo 3D "Telones": comparte la base de bloques.css */
+.bq.telones { background: #ffb3cf; }
+.telones .bq-hero { --fg: #b80f2a; --bg: #fff; color: #b80f2a; }
+.telones .bq-logo { color: var(--logo, #b80f2a); }
+.telones canvas { cursor: grab; }
+.telones .bq-info { background: #fff; color: #7d0a1c; }
+.telones .bq-prize { background: #b80f2a; color: #ffd3e2; }
+.telones .bq-contact { --fg: #b80f2a; background: #ffb3cf; color: #b80f2a; }

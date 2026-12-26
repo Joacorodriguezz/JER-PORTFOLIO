@@ -4,8 +4,8 @@ import { isMobile, reduced } from './motion';
 import { splitChars } from './split';
 
 /**
- * AÃ±os gigantes: el scroll vertical (secciÃ³n pineada) mueve una tira horizontal.
- * El aÃ±o mÃ¡s cercano al centro se rellena y muestra sus hitos.
+ * Años gigantes: el scroll vertical (sección pineada) mueve una tira horizontal.
+ * El año más cercano al centro se rellena y muestra sus hitos.
  */
 export function initYears() {
   const section = document.querySelector<HTMLElement>('[data-years]');
@@ -47,7 +47,7 @@ export function initYears() {
     const x = -travel * p;
     track.style.transform = `translate3d(${x.toFixed(1)}px,0,0)`;
     bar.style.transform = `scaleX(${p.toFixed(4)})`;
-    // AÃ±o activo: el panel cuyo centro (del aÃ±o + hitos) estÃ¡ mÃ¡s cerca del centro de la pantalla.
+    // Año activo: el panel cuyo centro (del año + hitos) está más cerca del centro de la pantalla.
     const mid = window.innerWidth / 2;
     let best = 0;
     let bestD = Infinity;

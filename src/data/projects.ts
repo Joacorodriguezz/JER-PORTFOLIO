@@ -15,13 +15,13 @@ export interface Project {
   id: string;
   name: string;
   badge: L<string>;
-  /** QuÃ© problema resuelve. */
+  /** Qué problema resuelve. */
   problem: L<string>;
-  /** QuÃ© hice yo. */
+  /** Qué hice yo. */
   role: L<string>;
   /** Ids de `stack.ts`. */
   stack: string[];
-  /** TecnologÃ­as que no estÃ¡n en el stack principal. */
+  /** Tecnologías que no están en el stack principal. */
   extra?: string[];
   links: ProjectLink[];
   media: Media;
@@ -35,10 +35,10 @@ export const projects: Project[] = [
     badge: { es: 'Proyecto personal', en: 'Personal project' },
     problem: {
       es: 'Cargar a mano los partidos de tus equipos en el calendario es un fastidio. Fisture los agrega a Google Calendar u Outlook, los actualiza solo si reprograman un partido y avisa antes de cada uno. Es gratis y cubre muchas ligas.',
-      en: 'Adding your teamsâ€™ matches to your calendar by hand is a chore. Fisture puts them in Google Calendar or Outlook, updates them on its own when a match is rescheduled and sends reminders. It is free and covers many leagues.',
+      en: 'Adding your teams’ matches to your calendar by hand is a chore. Fisture puts them in Google Calendar or Outlook, updates them on its own when a match is rescheduled and sends reminders. It is free and covers many leagues.',
     },
     role: {
-      es: 'Lo armÃ© de punta a punta: la web con islands de React sobre Astro, el backend en Cloudflare Workers con D1, el login con Google y Microsoft, y los tests unitarios, e2e y de accesibilidad.',
+      es: 'Lo armé de punta a punta: la web con islands de React sobre Astro, el backend en Cloudflare Workers con D1, el login con Google y Microsoft, y los tests unitarios, e2e y de accesibilidad.',
       en: 'I built it end to end: the site with React islands on Astro, the backend on Cloudflare Workers with D1, login with Google and Microsoft, and unit, e2e and accessibility tests.',
     },
     stack: ['astro', 'react', 'tailwind', 'cloudflare', 'drizzle', 'vitest', 'playwright'],
@@ -47,7 +47,7 @@ export const projects: Project[] = [
       { kind: 'demo', label: { es: 'Ver sitio', en: 'Live site' }, href: 'https://fisture.com' },
       {
         kind: 'code',
-        label: { es: 'CÃ³digo', en: 'Code' },
+        label: { es: 'Código', en: 'Code' },
         href: 'https://github.com/Joacorodriguezz/Fisture',
       },
     ],
@@ -62,11 +62,11 @@ export const projects: Project[] = [
     name: 'Dra. Edith Noriega',
     badge: { es: 'Sitio para cliente', en: 'Client site' },
     problem: {
-      es: 'Sitio para una odontÃ³loga y ortodoncista con consultorios en La Plata y Quilmes. Los pacientes ven los horarios de cada consultorio y piden turno por WhatsApp.',
-      en: 'Website for a dentist and orthodontist with offices in La Plata and Quilmes. Patients see each officeâ€™s hours and book through WhatsApp.',
+      es: 'Sitio para una odontóloga y ortodoncista con consultorios en La Plata y Quilmes. Los pacientes ven los horarios de cada consultorio y piden turno por WhatsApp.',
+      en: 'Website for a dentist and orthodontist with offices in La Plata and Quilmes. Patients see each office’s hours and book through WhatsApp.',
     },
     role: {
-      es: 'Lo desarrollÃ© con Astro 5 sin frameworks de UI. Hice el SEO tÃ©cnico (canonical, Open Graph generado en el build, JSON-LD y sitemap), la mediciÃ³n de contactos por WhatsApp sin cookies, la lÃ³gica de horarios con tests y chequeos automÃ¡ticos despuÃ©s del build.',
+      es: 'Lo desarrollé con Astro 5 sin frameworks de UI. Hice el SEO técnico (canonical, Open Graph generado en el build, JSON-LD y sitemap), la medición de contactos por WhatsApp sin cookies, la lógica de horarios con tests y chequeos automáticos después del build.',
       en: 'I built it with Astro 5 and no UI framework. I did the technical SEO (canonical, Open Graph generated at build, JSON-LD and sitemap), WhatsApp contact tracking without cookies, the opening-hours logic with tests and automatic post-build checks.',
     },
     stack: ['astro', 'htmlcss'],
@@ -79,7 +79,7 @@ export const projects: Project[] = [
       },
       {
         kind: 'code',
-        label: { es: 'CÃ³digo', en: 'Code' },
+        label: { es: 'Código', en: 'Code' },
         href: 'https://github.com/Joacorodriguezz/Dra.-Edith-Noriega',
       },
     ],
@@ -88,21 +88,21 @@ export const projects: Project[] = [
       src: '/shots/edith.png',
       alt: {
         es: 'Captura de la home del sitio de la Dra. Edith Noriega',
-        en: 'Screenshot of Dr. Edith Noriegaâ€™s website home page',
+        en: 'Screenshot of Dr. Edith Noriega’s website home page',
       },
     },
   },
   {
     id: 'forever',
     name: 'Club For Ever',
-    badge: { es: 'Proyecto acadÃ©mico Â· en equipo', en: 'Academic project Â· team' },
+    badge: { es: 'Proyecto académico · en equipo', en: 'Academic project · team' },
     problem: {
       es: 'Sistema para gestionar las cuotas del Club For Ever de La Plata, con pagos por Mercado Pago.',
       en: 'System to manage the membership fees of Club For Ever in La Plata, with payments through Mercado Pago.',
     },
-    // TODO: completar quÃ© parte hice yo en este proyecto.
+    // TODO: completar qué parte hice yo en este proyecto.
     role: {
-      es: 'Proyecto acadÃ©mico hecho en equipo, con TypeScript, Express y Prisma sobre PostgreSQL en Supabase.',
+      es: 'Proyecto académico hecho en equipo, con TypeScript, Express y Prisma sobre PostgreSQL en Supabase.',
       en: 'Academic team project, built with TypeScript, Express and Prisma on PostgreSQL in Supabase.',
     },
     stack: ['typescript', 'express', 'prisma', 'supabase', 'postgres'],
@@ -110,43 +110,43 @@ export const projects: Project[] = [
     links: [
       {
         kind: 'code',
-        label: { es: 'CÃ³digo', en: 'Code' },
+        label: { es: 'Código', en: 'Code' },
         href: 'https://github.com/lucaslegor/forever',
       },
     ],
     media: {
       type: 'placeholder',
-      label: { es: 'Demo en video prÃ³ximamente', en: 'Video demo coming soon' },
+      label: { es: 'Demo en video próximamente', en: 'Video demo coming soon' },
     },
-    note: { es: 'No tiene deploy pÃºblico.', en: 'There is no public deployment.' },
+    note: { es: 'No tiene deploy público.', en: 'There is no public deployment.' },
   },
   {
     id: 'maps-sitio',
-    name: 'MAPS Â· Sitio web e intranet',
-    badge: { es: 'Kondor Â· cliente MAPS', en: 'Kondor Â· client MAPS' },
+    name: 'MAPS · Sitio web e intranet',
+    badge: { es: 'Kondor · cliente MAPS', en: 'Kondor · client MAPS' },
     problem: {
-      es: 'Web pÃºblica con mapa de asesores y perfil de productor, intranet para productores (dashboard, biblioteca digital y perfil) y panel de administraciÃ³n.',
+      es: 'Web pública con mapa de asesores y perfil de productor, intranet para productores (dashboard, biblioteca digital y perfil) y panel de administración.',
       en: 'Public website with an advisor map and producer profiles, a producer intranet (dashboard, digital library and profile) and an admin panel.',
     },
     role: {
-      es: 'ParticipÃ© en el relevamiento y los requerimientos de cinco mÃ³dulos, entre ellos la API de mapas y una redirecciÃ³n segura al sistema de la aseguradora.',
-      en: 'I took part in discovery and requirements for five modules, including the maps API and a secure redirect to the insurerâ€™s system.',
+      es: 'Participé en el relevamiento y los requerimientos de cinco módulos, entre ellos la API de mapas y una redirección segura al sistema de la aseguradora.',
+      en: 'I took part in discovery and requirements for five modules, including the maps API and a secure redirect to the insurer’s system.',
     },
     stack: ['typescript', 'react', 'node', 'sql'],
     extra: ['API REST'],
     links: [
       {
         kind: 'code',
-        label: { es: 'CÃ³digo', en: 'Code' },
+        label: { es: 'Código', en: 'Code' },
         href: 'https://github.com/Kondor-Corporate/MAPS-Landingpage',
       },
     ],
     media: {
       type: 'placeholder',
-      label: { es: 'Video de la intranet prÃ³ximamente', en: 'Intranet video coming soon' },
+      label: { es: 'Video de la intranet próximamente', en: 'Intranet video coming soon' },
     },
     note: {
-      es: 'La intranet tiene acceso restringido y no hay deploy pÃºblico.',
+      es: 'La intranet tiene acceso restringido y no hay deploy público.',
       en: 'The intranet is access restricted and there is no public deployment.',
     },
   },

@@ -1,0 +1,91 @@
+/* Prototipo 3D "Bloques" */
+.bq { background: #f7a80d; color: #1b0a20; }
+.bq-nav { position: absolute; inset: 0 0 auto; z-index: 10; display: flex; justify-content: space-between; gap: 20px; padding: 20px var(--pad); color: var(--nav, #1b0a20); font-weight: 650; pointer-events: none; }
+.bq-nav a { pointer-events: auto; text-underline-offset: 4px; }
+.bq-nav nav { display: flex; gap: 20px; }
+.bq-logo { white-space: nowrap; text-decoration: none; font-weight: 800; }
+.bq-still, .bq-moving { display: none; }
+@media (prefers-reduced-motion: reduce) { html:not(.reduce) .bq-still { display: inline; } }
+.reduce .bq-moving { display: inline; }
+
+.bq-track { height: 800svh; }
+.bq-stage { position: sticky; top: 0; height: 100svh; overflow: hidden; }
+.bq-stage canvas { position: absolute; inset: 0; width: 100%; height: 100%; opacity: 0; transition: opacity .6s; }
+.bq-ready .bq-stage canvas { opacity: 1; }
+.bq [data-panel] { position: absolute; left: var(--pad); visibility: hidden; opacity: 0; transition: opacity .35s, visibility 0s .35s; }
+.bq [data-panel].is-on { visibility: visible; opacity: 1; transition: opacity .35s; }
+
+.bq-hero { right: var(--pad); bottom: clamp(24px, 5vh, 52px); display: flex; align-items: end; justify-content: space-between; gap: 24px; pointer-events: none; }
+.bq-lead { max-width: 24ch; font-size: clamp(1.4rem, 2.3vw, 2.3rem); font-weight: 750; line-height: 1.12; letter-spacing: -.02em; text-wrap: balance; }
+.bq-btn { pointer-events: auto; flex: none; display: inline-block; padding: 14px 24px; border: 2px solid var(--fg, #3b0f3f); background: var(--fg, #3b0f3f); color: var(--bg, #fff); font-weight: 750; text-decoration: none; }
+.bq-btn:hover { text-decoration: underline; text-underline-offset: 4px; }
+.bq-btn-line { background: transparent; color: var(--fg); }
+
+.bq-work { top: 50%; width: min(27vw, 400px); transform: translateY(-50%); color: var(--fg); }
+.bq-work h2 { margin: 0 0 24px; font-size: clamp(2.2rem, 4.4vw, 4.8rem); font-weight: 900; line-height: .92; letter-spacing: -.045em; text-wrap: balance; }
+.bq-work p { text-wrap: pretty; font-size: clamp(1rem, 1.2vw, 1.15rem); }
+.bq-work p + p { margin-top: 12px; }
+.bq-links { display: flex; flex-wrap: wrap; gap: 10px; margin-top: 26px; }
+.bq-static { display: none; }
+
+/* Secciones de texto, después del 3D */
+.bq-info { padding: clamp(72px, 12vh, 140px) var(--pad); background: #f3eaf8; color: #3b0f3f; }
+.bq-info h2 { margin: 0 0 clamp(28px, 5vh, 56px); font-size: clamp(2.6rem, 7vw, 6.5rem); font-weight: 900; line-height: .92; letter-spacing: -.045em; }
+.bq-jobs { list-style: none; margin: 0; padding: 0; }
+.bq-jobs > li, .bq-tech > div { display: grid; grid-template-columns: minmax(180px, 1fr) 2.6fr; gap: 8px 32px; padding: 28px 0; border-top: 3px solid; }
+.bq-when, .bq-tech dt { margin: 0; font-weight: 750; }
+.bq-jobs h3 { margin: 0; font-size: clamp(1.4rem, 2.4vw, 2.2rem); font-weight: 850; line-height: 1.05; letter-spacing: -.025em; text-wrap: balance; }
+.bq-org { margin: 6px 0 0; font-weight: 700; }
+.bq-jobs ul { margin: 16px 0 0; padding: 0; list-style: none; max-width: 68ch; }
+.bq-jobs ul li + li { margin-top: 10px; }
+.bq-prize { margin: 12px 0 clamp(72px, 12vh, 130px); padding: clamp(24px, 4vw, 48px); background: #3b0f3f; color: #f7a80d; font-size: clamp(1.4rem, 3vw, 2.8rem); font-weight: 850; line-height: 1.08; letter-spacing: -.025em; text-wrap: balance; }
+.bq-tech { margin: 0; }
+.bq-tech dd { margin: 0; font-size: clamp(1.25rem, 2.2vw, 2rem); font-weight: 750; line-height: 1.22; letter-spacing: -.02em; text-wrap: pretty; }
+.bq-contact { --fg: #3b0f3f; --bg: #fff; padding: clamp(72px, 14vh, 160px) var(--pad) 32px; background: #f7a80d; color: #3b0f3f; }
+.bq-contact h2 { margin: 0; font-size: clamp(3.8rem, 17.5vw, 19rem); font-weight: 900; line-height: .85; letter-spacing: -.06em; }
+.bq-contact h2 + p { margin: 28px 0 0; font-size: clamp(1.3rem, 2.2vw, 2rem); font-weight: 750; }
+.bq-foot { display: flex; flex-wrap: wrap; gap: 8px 24px; margin: clamp(60px, 12vh, 120px) 0 0; }
+.bq-foot a { padding: 8px 0; text-underline-offset: 4px; }
+@media (max-width: 640px) { .bq-jobs > li, .bq-tech > div { grid-template-columns: 1fr; } }
+
+@media (max-width: 820px), (max-aspect-ratio: 21/20) {
+  .bq-hero { flex-direction: column; align-items: start; }
+  .bq-work { top: auto; bottom: clamp(28px, 6vh, 80px); right: var(--pad); width: auto; max-width: 620px; transform: none; }
+  .bq-work h2 { margin-bottom: 14px; font-size: clamp(2.2rem, 9vw, 4.4rem); }
+  .bq-links { margin-top: 18px; }
+}
+@media (max-width: 480px) {
+  .bq-nav { font-size: .85rem; gap: 12px; }
+  .bq-nav nav { gap: 14px; }
+  .bq-nav [data-go] { display: none; } /* ya está el botón Ver proyectos */
+  .bq-work { bottom: 24px; }
+  .bq-work h2 { margin-bottom: 10px; font-size: clamp(1.9rem, 9.4vw, 2.5rem); }
+  .bq-work p { font-size: .95rem; line-height: 1.38; }
+  .bq-work p + p { margin-top: 8px; }
+  .bq-links { margin-top: 14px; }
+  .bq-btn { padding: 12px 18px; }
+}
+@media (min-width: 600px) and (max-aspect-ratio: 21/20) { .bq-work p { font-size: 1.2rem; } }
+/* Teléfono acostado */
+@media (max-height: 480px) and (min-aspect-ratio: 21/20) {
+  .bq-nav { padding-block: 12px; font-size: .85rem; }
+  .bq-lead { font-size: 1.15rem; }
+  .bq-work { top: 54%; bottom: auto; right: auto; width: 33vw; transform: translateY(-50%); }
+  .bq-work h2 { margin-bottom: 8px; font-size: 1.7rem; }
+  .bq-work p { font-size: .82rem; line-height: 1.34; }
+  .bq-work p + p { margin-top: 6px; }
+  .bq-links { gap: 8px; margin-top: 12px; }
+  .bq-btn { padding: 8px 12px; font-size: .85rem; }
+}
+
+/* Sin animaciones o sin WebGL: página normal */
+.reduce .bq-track { height: auto !important; }
+.reduce .bq-stage { position: static; height: auto; overflow: visible; }
+.reduce .bq-stage canvas { display: none; }
+.reduce .bq [data-panel] { position: static; visibility: visible; opacity: 1; width: auto; max-width: none; transform: none; padding: 90px var(--pad); }
+.reduce .bq-work { background: var(--bg); }
+.reduce .bq-work > * { max-width: 60ch; }
+.reduce .bq-static { display: block; max-width: 1100px; margin-top: 36px; }
+.reduce .bq-static img { display: block; width: 100%; height: auto; }
+.reduce .bq-hero .sr-only { position: static; width: auto; height: auto; clip: auto; white-space: normal; font-size: clamp(2.4rem, 7vw, 6rem); font-weight: 900; line-height: .95; letter-spacing: -.04em; }
+.reduce .bq-hero { min-height: 80svh; flex-direction: column; align-items: start; justify-content: end; }

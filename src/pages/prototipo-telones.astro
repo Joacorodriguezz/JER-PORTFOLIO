@@ -1,0 +1,13 @@
+---
+/** Prototipo 3D "Telones": cada proyecto es una tela enorme que se suelta con el scroll y descubre la siguiente. */
+import Showcase from '../components/proto/Showcase.astro';
+import '../styles/telones.css';
+---
+
+<Showcase title="Telones" path="/prototipo-telones" theme="telones">
+  <Fragment slot="script">
+    <script>
+      import '../scripts/telones/main.ts';
+    </script>
+  </Fragment>
+</Showcase>

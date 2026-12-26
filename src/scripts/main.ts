@@ -18,7 +18,7 @@ initContact();
 initNav();
 fitTitles();
 
-// Fuentes e imÃ¡genes cambian alturas: recalcular una vez que todo cargÃ³.
+// Fuentes e imágenes cambian alturas: recalcular una vez que todo cargó.
 window.addEventListener('load', () => ScrollTrigger.refresh());
 document.fonts?.ready.then(() => ScrollTrigger.refresh());
 

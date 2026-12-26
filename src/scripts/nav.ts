@@ -1,4 +1,4 @@
-/** Tema de la barra de menÃº segÃºn la secciÃ³n que tiene debajo. */
+/** Tema de la barra de menú según la sección que tiene debajo. */
 export function initNav() {
   const nav = document.querySelector<HTMLElement>('.nav');
   if (!nav) return;
@@ -14,7 +14,7 @@ export function initNav() {
   });
 
   const update = () => {
-    // Se mira quÃ© secciÃ³n estÃ¡ justo bajo el borde inferior de la barra.
+    // Se mira qué sección está justo bajo el borde inferior de la barra.
     const y = nav.offsetHeight - 4;
     for (const s of sections) {
       const r = s.el.getBoundingClientRect();
@@ -27,7 +27,7 @@ export function initNav() {
   };
   window.addEventListener('scroll', update, { passive: true });
   window.addEventListener('scrollend', update);
-  // Con Lenis el scroll es animado: refrescar tambiÃ©n por frame mientras dura.
+  // Con Lenis el scroll es animado: refrescar también por frame mientras dura.
   let raf = 0;
   window.addEventListener('scroll', () => {
     cancelAnimationFrame(raf);

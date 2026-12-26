@@ -1,0 +1,35 @@
+/* Prototipo 3D "Siete puertas": comparte la base de bloques.css */
+.bq.puertas { background: #eceff6; }
+.puertas .bq-hero { --fg: #1b1147; --bg: #fff; color: #1b1147; }
+.pt-tip { position: absolute; left: 0; top: 0; z-index: 5; padding: 7px 14px; background: var(--bg); color: var(--fg); font-weight: 750; white-space: nowrap; pointer-events: none; opacity: 0; transition: opacity .2s; }
+.pt-tip.is-on { opacity: 1; }
+.reduce .pt-tip { display: none; }
+.pt-last h2 { font-size: clamp(3rem, 6.4vw, 7rem); }
+.puertas .bq-info { background: #eceff6; color: #1b1147; }
+.puertas .bq-prize { background: #1b1147; color: #fff; }
+.puertas .bq-contact { --fg: #fff; --bg: #5b2bd6; background: #5b2bd6; color: #fff; }
+.pt-wash { position: absolute; inset: 0; opacity: 0; pointer-events: none; }
+
+/* Los textos entran escalonados y el título gira como una puerta. Salen rápido, para no estorbar. */
+html:not(.reduce) .puertas [data-panel] > :not(.sr-only) { opacity: 0; transform: translateY(26px); transition: opacity .18s, transform .3s; }
+html:not(.reduce) .puertas [data-panel] > h2 { transform: perspective(700px) rotateY(-75deg); transform-origin: left; }
+html:not(.reduce) .puertas [data-panel].is-on > :not(.sr-only) { opacity: 1; transform: none; transition: opacity .7s, transform 1.3s cubic-bezier(.16, 1, .3, 1); transition-delay: calc(var(--i, 0) * 110ms); }
+.puertas [data-panel] > :nth-child(2) { --i: 1; }
+.puertas [data-panel] > :nth-child(3) { --i: 2; }
+.puertas [data-panel] > :nth-child(4) { --i: 3; }
+
+/* Mapa: el nombre en chiquito reemplaza al logo adentro de las salas */
+.puertas .bq-nav { align-items: center; }
+.puertas .bq-nav nav { align-items: center; }
+.pt-map { position: absolute; left: calc(var(--pad) - 4px); display: flex; visibility: hidden; opacity: 0; transition: opacity .3s, visibility 0s .3s; }
+.pt-map button { position: relative; min-width: 26px; height: 32px; padding: 0 3px; border: 0; background: none; color: inherit; font: inherit; font-size: 1.2rem; font-weight: 900; line-height: 1; cursor: pointer; pointer-events: auto; opacity: .5; }
+.pt-map button:hover, .pt-map button[aria-current] { opacity: 1; }
+.pt-map button[aria-current]::after { content: ''; position: absolute; left: 4px; right: 4px; bottom: 0; height: 4px; background: currentColor; }
+.puertas .bq-logo { transition: opacity .3s, visibility 0s; }
+.is-in .pt-map { visibility: visible; opacity: 1; transition: opacity .3s; }
+.is-in .bq-logo { visibility: hidden; opacity: 0; }
+.reduce .pt-map { display: none; }
+
+@media (max-width: 480px) {
+  .pt-map button { min-width: 24px; font-size: 1.05rem; padding: 0 2px; }
+}

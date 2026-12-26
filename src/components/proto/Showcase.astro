@@ -1,0 +1,121 @@
+---
+/** Página que comparten los prototipos 3D: proyectos, experiencia, tecnologías y contacto. */
+import '@fontsource-variable/archivo/wdth.css';
+import '../../styles/global.css';
+import '../../styles/bloques.css';
+import { works } from '../../data/works';
+import { entries, languages, milestone } from '../../data/experience';
+import { stackGroups } from '../../data/stack';
+import { SITE } from '../../data/site';
+
+interface Props { title: string; path: string; theme?: string; image?: string; description?: string }
+const { title, path, theme, image, description } = Astro.props;
+const puertas = theme === 'puertas';
+// Las redes piden la dirección completa: sale de `site` en astro.config cuando haya dominio.
+const abs = (p: string) => new URL(p, Astro.site ?? Astro.url).href;
+const options = [['/prototipo-3d', 'Ver Bloques'], ['/prototipo-telones', 'Ver Telones'], ['/prototipo-puertas', 'Ver Siete puertas'], ['/', 'Versión actual del portfolio']];
+---
+
+<!doctype html>
+<html lang="es">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <meta name="robots" content="noindex" />
+    <title>{title} · Joaquín Rodríguez</title>
+    {description && <meta name="description" content={description} />}
+    {image && (
+      <Fragment>
+        <meta property="og:type" content="website" />
+        <meta property="og:title" content="Joaquín Rodríguez, desarrollador de software" />
+        <meta property="og:description" content={description} />
+        <meta property="og:url" content={abs(path)} />
+        <meta property="og:image" content={abs(image)} />
+        <meta property="og:image:width" content="1200" />
+        <meta property="og:image:height" content="630" />
+        <meta property="og:image:alt" content="JOAQUÍN en letras 3D caladas en una pared, cada una de un color" />
+        <meta name="twitter:card" content="summary_large_image" />
+      </Fragment>
+    )}
+    <link rel="icon" type="image/svg+xml" href="/favicon.svg" />
+    <script is:inline>
+      if (/motion=reduce/.test(location.search)) document.documentElement.classList.add('reduce');
+    </script>
+  </head>
+  <body class:list={["bq", theme]}>
+    <main id="inicio" class="bq-track" data-track>
+      <div class="bq-stage">
+        <header class="bq-nav">
+          <a href="#inicio" class="bq-logo">Joaquín Rodríguez</a>
+          <slot name="mapa" />
+          <nav>
+            <a href="#proyecto-1" data-go>Proyectos</a>
+            <a href="#experiencia">Experiencia</a>
+            <a href="#contacto">Contacto</a>
+          </nav>
+        </header>
+        <canvas data-canvas aria-hidden="true"></canvas>
+        <section class="bq-hero" data-panel>
+          <h1 class="sr-only">Joaquín Rodríguez, desarrollador de software</h1>
+          <p class="bq-lead">Desarrollo software de punta a punta, desde La Plata.</p>
+          <a class="bq-btn" href="#proyecto-1" data-go="0">Ver proyectos</a>
+        </section>
+        {works.map((w, i) => (
+          <section class="bq-work" id={`proyecto-${i + 1}`} data-panel data-relief={w.relief} data-label={w.name} data-prop={w.prop} data-img={`/bloques/${w.id}-d.jpg`} data-img-tall={`/bloques/${w.id}-m.jpg`} data-video={w.video} data-video-tall={w.videoTall} data-bg={w.bg} data-fg={w.fg} style={`--bg:${w.bg};--fg:${w.fg}`}>
+            <h2>{w.name}</h2>
+            <p>{w.text}</p>
+            <p>{w.did}</p>
+            {(w.story || w.demo || w.code) && (
+              <div class="bq-links">
+                {puertas && w.story && <a class="bq-btn" href={w.story} data-story={w.id}>Ver la historia</a>}
+                {w.demo && <a class:list={['bq-btn', puertas && w.story && 'bq-btn-line']} href={w.demo} target="_blank" rel="noopener noreferrer">Abrir el sitio</a>}
+                {w.code && <a class="bq-btn bq-btn-line" href={w.code} target="_blank" rel="noopener noreferrer">Ver el código</a>}
+              </div>
+            )}
+            <picture class="bq-static">
+              <source media="(max-aspect-ratio: 21/20)" srcset={`/bloques/${w.id}-m.jpg`} width="880" height="1100" />
+              <img src={`/bloques/${w.id}-d.jpg`} width="1440" height="900" alt={`Pantalla de ${w.name}`} loading="lazy" />
+            </picture>
+          </section>
+        ))}
+        <slot />
+      </div>
+    </main>
+    <section class="bq-info" id="experiencia">
+      <h2>Experiencia</h2>
+      <ol class="bq-jobs">
+        {entries.map((e) => (
+          <li>
+            <p class="bq-when">{e.period.es}</p>
+            <div>
+              <h3>{e.title.es}</h3>
+              <p class="bq-org">{e.org}</p>
+              <ul>{e.body.es.map((b) => <li>{b}</li>)}</ul>
+            </div>
+          </li>
+        ))}
+      </ol>
+      <p class="bq-prize">{milestone.text.es}</p>
+      <h2>Tecnologías</h2>
+      <dl class="bq-tech">
+        {stackGroups.map((g) => (<div><dt>{g.title.es}</dt><dd>{g.items.map((i) => i.label).join(', ')}</dd></div>))}
+        <div><dt>Idiomas</dt><dd>{languages.map((l) => `${l.name.es} ${l.level.es}`).join(', ')}</dd></div>
+      </dl>
+    </section>
+    <footer class="bq-contact" id="contacto">
+      <h2>Hablemos</h2>
+      <p>Busco trabajo como desarrollador de software.</p>
+      <div class="bq-links">
+        <a class="bq-btn" href={`mailto:${SITE.email}`}>Escribime un mail</a>
+        <a class="bq-btn bq-btn-line" href={SITE.linkedin} target="_blank" rel="noopener noreferrer">LinkedIn</a>
+        <a class="bq-btn bq-btn-line" href={SITE.github} target="_blank" rel="noopener noreferrer">GitHub</a>
+      </div>
+      <p class="bq-foot">
+        <a class="bq-still" href="?motion=reduce">Quitar animaciones</a>
+        <a class="bq-moving" href={path}>Ver con animaciones</a>
+        {options.filter(([href]) => href !== path).map(([href, label]) => <a href={href}>{label}</a>)}
+      </p>
+    </footer>
+    <slot name="script" />
+  </body>
+</html>

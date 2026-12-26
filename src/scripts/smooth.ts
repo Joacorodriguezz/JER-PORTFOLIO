@@ -7,8 +7,8 @@ gsap.registerPlugin(ScrollTrigger);
 
 export let lenis: Lenis | null = null;
 
-export function scrollToY(y: number, immediate = false) {
-  if (lenis) lenis.scrollTo(y, { immediate, duration: 1.2 });
+export function scrollToY(y: number, immediate = false, duration = 1.2) {
+  if (lenis) lenis.scrollTo(y, { immediate, duration });
   else window.scrollTo({ top: y, behavior: immediate || reduced ? 'auto' : 'smooth' });
 }
 

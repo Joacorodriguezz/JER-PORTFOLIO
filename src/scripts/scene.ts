@@ -80,7 +80,7 @@ export function initScene() {
   label.append(labelDisc, labelRing, labelText, labelHole);
   fx.replaceChildren(squash, ...splashes.map((s) => s.c), label, dropP);
 
-  // --- geometrÃ­a ---
+  // --- geometría ---
   let W = 0, H = 0, ix = 0, iy = 0, chinX = 0, chinY0 = 0, liftMax = 0, Rcover = 0, Rv0 = 0, dropR = 14;
   let cyWheel = 0, R = 1700;
   let startY = 0;
@@ -99,7 +99,7 @@ export function initScene() {
     ix = chinX;
     Rv0 = Math.min(W, H) * (mobile ? 0.3 : 0.33);
     dropR = clamp(Math.min(W, H) * 0.03, 12, 24);
-    // El hero sube un poco mientras la gota cuelga, asÃ­ la barbilla queda alta y hay recorrido para caer.
+    // El hero sube un poco mientras la gota cuelga, así la barbilla queda alta y hay recorrido para caer.
     liftMax = Math.max(0, chinY0 - H * 0.3);
     iy = clamp(Math.max(H * 0.55, H * 0.3 + (46 / 14) * dropR + 2 * dropR + 140), 0, H * 0.72);
     Rcover = Math.max(Math.hypot(ix, iy), Math.hypot(W - ix, iy)) * 1.05;
@@ -110,7 +110,7 @@ export function initScene() {
 
   const grooveR = (i: number, Rv: number) => Rv * (L0 + 0.02 + ((i + 0.5) / N) * (1 - L0 - 0.04));
 
-  /** Gota colgando: raÃ­z fina pegada a la barbilla y bulbo que crece. */
+  /** Gota colgando: raíz fina pegada a la barbilla y bulbo que crece. */
   function hang(x: number, e: number, Ltot: number, b: number) {
     const Rr = 6;
     const n = Math.min(3.4, b * 0.55);
@@ -126,7 +126,7 @@ export function initScene() {
       `C${x + n} ${yb0 - h * 0.45} ${x + Rr} ${e + h * 0.35} ${x + Rr} ${e - 6}Z`
     );
   }
-  /** LÃ¡grima: punta arriba, estirada en vertical con `sy`. */
+  /** Lágrima: punta arriba, estirada en vertical con `sy`. */
   function tear(x: number, y: number, r: number, sy: number) {
     const t = 2.4 * r * sy;
     return (

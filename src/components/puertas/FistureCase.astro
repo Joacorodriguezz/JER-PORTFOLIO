@@ -1,0 +1,60 @@
+---
+/** La historia de Fisture. Los datos salen de los documentos técnicos del repositorio público. */
+---
+
+<div class="cs-body">
+  <header class="cs-top">
+    <h1 id="caso-titulo">Fisture</h1>
+    <p class="cs-lead">Elegís tus equipos una vez y cada partido aparece en tu calendario. Si lo reprograman, se corrige solo.</p>
+    <p>Lo hice de punta a punta: web, backend, login y tests. Está en producción en <a href="https://fisture.com" target="_blank" rel="noopener noreferrer">fisture.com</a>.</p>
+  </header>
+  <video class="cs-film" data-src="/bloques/fisture.mp4" poster="/bloques/fisture-d.jpg" width="1280" height="720" muted loop playsinline controls preload="none" aria-label="Video de lanzamiento de Fisture: un partido entra solo al calendario"></video>
+
+  <section>
+    <h2>El problema</h2>
+    <div>
+      <p>Los horarios del fútbol cambian todo el tiempo. Cargarlos a mano en el calendario es un fastidio, y si reprograman el partido el aviso queda mal.</p>
+      <p>Fisture se conecta con Google Calendar u Outlook, agrega los partidos con hora y estadio, y revisa los cambios una vez por día. Solo puede tocar los eventos que creó: no lee tu correo ni tus contactos.</p>
+    </div>
+  </section>
+
+  <section class="cs-hot">
+    <h2>El día que se cayó el login</h2>
+    <div>
+      <p>El 26 de octubre de 2026 nadie podía entrar. El plan gratuito de Cloudflare permite 1.000 escrituras por día en su almacén KV y ya estaban todas usadas, con muy pocos usuarios reales.</p>
+      <p class="cs-fact"><strong>2.620</strong> pedidos al login en 24 horas. Eran de un crawler de la red de Meta, no de personas.</p>
+      <p>El error de diseño era mío: cada visita al enlace de ingreso guardaba un dato, aunque nadie llegara a entrar. Cualquier robot podía dejar a todos afuera.</p>
+      <p>Lo cambié para que ese dato viaje en una cookie firmada, que no gasta nada en el servidor. Después pasé las sesiones a la base de datos y sumé un test que falla si el login vuelve a escribir en KV.</p>
+    </div>
+  </section>
+
+  <section>
+    <h2>Medir antes de tocar</h2>
+    <div>
+      <p>En noviembre se agotó otro límite: 5 millones de filas leídas por día. Sospechaba de una auditoría que había recorrido todas las páginas. Medí las consultas de una semana y no era eso.</p>
+      <p class="cs-fact"><strong>17 %</strong> de las lecturas venía de las páginas. El resto era la sincronización, que repetía los mismos controles en cada lote.</p>
+      <p>Dejé los controles para el final del recorrido y agregué un test que avisa si una consulta frecuente vuelve a leer la tabla entera.</p>
+    </div>
+  </section>
+
+  <section class="cs-prode">
+    <div>
+      <h2>Después llegó el prode</h2>
+      <p>Pronosticás desde la página del partido, armás un grupo con amigos y hay una tabla por semana. Los resultados se cargan solos, con alargue y penales incluidos.</p>
+      <p>Se puede pronosticar antes de crear una cuenta, para que el registro no sea lo primero que ves.</p>
+    </div>
+    <video class="cs-film" data-src="/bloques/fisture-m.mp4" poster="/bloques/fisture-m.jpg" width="1080" height="1350" muted loop playsinline controls preload="none" aria-label="Video del prode de Fisture: se carga un pronóstico"></video>
+  </section>
+
+  <section>
+    <h2>Cómo está hecho</h2>
+    <div>
+      <p>Astro con componentes de React, Cloudflare Workers, base D1 con Drizzle, y Vitest, Playwright y axe para los tests.</p>
+      <p>Cada decisión importante quedó escrita antes del código: qué pasaba, qué alternativas había y por qué elegí una. Son 42 documentos y más de 100 archivos de tests, todos públicos.</p>
+      <div class="bq-links">
+        <a class="bq-btn" href="https://fisture.com" target="_blank" rel="noopener noreferrer">Abrir el sitio</a>
+        <a class="bq-btn bq-btn-line" href="https://github.com/Joacorodriguezz/Fisture" target="_blank" rel="noopener noreferrer">Ver el código</a>
+      </div>
+    </div>
+  </section>
+</div>
