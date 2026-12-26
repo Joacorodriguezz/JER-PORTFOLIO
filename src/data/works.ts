@@ -28,7 +28,7 @@ export const works = [
     id: 'maps', name: 'MAPS Asesores', relief: 'terrain', prop: '#ff6b4a', bg: '#0a5a72', fg: '#ffffff',
     text: 'Web pública con mapa de asesores, intranet para productores y panel de administración.',
     did: 'En Kondor, participé en el relevamiento y los requerimientos de cinco módulos.',
-    video: '/bloques/maps.mp4',
+    video: '/bloques/maps.mp4', videoTall: '/bloques/maps-m.mp4',
     code: link('maps-sitio', 'code'),
   },
   {
@@ -42,5 +42,6 @@ export const works = [
     id: 'fcm', name: 'App de Medicina', relief: 'campus', prop: '#ffffff', bg: '#0b86b5', fg: '#ffffff',
     text: 'Bosquejo navegable de una app para la Facultad de Ciencias Médicas de la UNLP: cursada, avisos, pedidos y un plano para ubicarse.',
     did: 'Lo hacemos en equipo. Armé el primer bosquejo, el flujo de trabajo del repositorio y los planes de estudio con correlativas.',
+    video: '/bloques/fcm.mp4', videoTall: '/bloques/fcm-m.mp4',
   },
 ] as { id: string; name: string; relief: string; prop: string; story?: string; bg: string; fg: string; text: string; did: string; video?: string; videoTall?: string; demo?: string; code?: string }[];
