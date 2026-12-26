@@ -4,7 +4,10 @@ import { initSmooth, lenis, scrollToY } from '../smooth';
 import { clamp, lerp, reduced } from '../motion';
 import { createBall } from '../bloques/ball';
 import { createFilms, reloadOnReshape } from '../proto/films';
+import { RoomEnvironment } from 'three/examples/jsm/environments/RoomEnvironment.js';
+import { act, lineup, pose as now3d, type Actor } from './acts';
 import { glyph, move, PROPS, wall } from './shapes';
+import { hinge as split, reveal } from './text';
 
 const smooth = (t: number) => t * t * (3 - 2 * t);
 const seg = (s: number, a: number, b: number) => smooth(clamp((s - a) / (b - a)));
@@ -40,6 +43,8 @@ async function start() {
   const rooms = panels.slice(1); // seis proyectos y el contacto
   track.style.height = `${(START + rooms.length * LEN + 0.75) * 100}svh`;
   await document.fonts.ready;
+  document.querySelectorAll<HTMLElement>('.bq-work > h2, .bq-info > h2, .bq-contact > h2, [data-case] h1').forEach(split);
+  reveal(document.querySelectorAll('.bq-info > h2, .bq-jobs > li, .bq-prize, .bq-tech > div, .bq-contact > h2, .bq-contact > h2 ~ *'));
 
   const W = stage.clientWidth, H = stage.clientHeight, A = W / H;
   const tall = A < 1.05;
@@ -63,6 +68,10 @@ async function start() {
   sun.shadow.normalBias = 0.04;
   sun.shadow.radius = 5;
   scene.add(sun, sun.target);
+  // Reflejos suaves, solo para los objetos: las paredes siguen mates.
+  const pmrem = new THREE.PMREMGenerator(renderer);
+  const shine = pmrem.fromScene(new RoomEnvironment(), 0.04).texture;
+  pmrem.dispose();
 
   const colors = rooms.map((r) => r.dataset.bg!);
   const paint = (c: string, k = 1) => new THREE.MeshStandardMaterial({ color: new THREE.Color(c).multiplyScalar(k), roughness: 0.85 });
@@ -70,14 +79,14 @@ async function start() {
   // ---- Medidas: la pantalla del proyecto va al lado del texto, o arriba en celular ----
   const bottomOf = (p: HTMLElement) => p.offsetHeight + parseFloat(getComputedStyle(p).bottom);
   const SW = tall ? 4 : 8, SH = 5;
-  const top = H < 500 ? 46 : 74;
+  const top = H < 500 ? 50 : tall ? 74 : 88;
   const space = tall ? H - Math.max(...rooms.slice(0, 6).map(bottomOf)) - 30 - top : H - top - 30;
   const textRight = rooms[0].offsetLeft + rooms[0].offsetWidth;
   const share = tall ? 0.86 : (W - textRight - W * 0.085) / W;
   const D = Math.max(SW / (share * V * A), SH / ((space / H) * V));
   const vw = D * V * A;
   const camX = tall ? 0 : -(vw / 2 - SW / 2 - vw * 0.035);
-  const camY = tall ? -(0.5 - (top + space / 2) / H) * V * D : 0;
+  const camY = -(0.5 - (top + space / 2) / H) * V * D; // centrada entre el menú y el borde de abajo
   const GAP = 2.4; // de la pantalla a la pared con la letra
   const far = D + GAP;
   const RW = 2 * (Math.abs(camX) + (far * V * A) / 2 + 0.6);
@@ -131,7 +140,7 @@ async function start() {
   const films = createFilms(rooms.map((r) => (tall ? r.dataset.videoTall : r.dataset.video)));
   const m4 = new THREE.Matrix4(), quat = new THREE.Quaternion(), eul = new THREE.Euler(), v3 = new THREE.Vector3(), one = new THREE.Vector3();
 
-  type Spot = { p: THREE.Vector3; o: THREE.Vector3; v: THREE.Vector3; a: THREE.Vector3; w: THREE.Vector3; r: number; k: number };
+  type Spot = { p: THREE.Vector3; o: THREE.Vector3; v: THREE.Vector3; a: THREE.Vector3; w: THREE.Vector3; r: number; k: number; do: Actor };
   type Stop = { x: number; y: number; z: number };
   const stops: Stop[] = [{ x: 0, y: heroY, z: Dh }];
   const doors: { x: number; y: number; front: number }[] = [{ x: letters[0].x + letters[0].g.door.x, y: letters[0].y + letters[0].g.door.y, front: 0 }];
@@ -185,12 +194,27 @@ async function start() {
     const kind = last ? 'contact' : room.dataset.relief!;
     const ball = kind === 'calendar' ? createBall() : null;
     const geo = ball ? ball.geometry : PROPS[kind]();
-    const mat = ball ? (ball.material as THREE.Material) : new THREE.MeshStandardMaterial({ color: room.dataset.prop, roughness: 0.38 });
+    const mat = ball ? (ball.material as THREE.Material) : new THREE.MeshStandardMaterial({ color: room.dataset.prop, roughness: 0.3 });
+    Object.assign(mat, { envMap: shine, envMapIntensity: 0.14 });
     const spots: Spot[] = [];
     const rnd = random(i * 97 + 11);
     const block = room.getBoundingClientRect();
     const text = [block.left - 20, block.top - 20, block.right + 20, block.bottom + 20];
-    for (let tries = 0; tries < 900 && spots.length < (small ? 12 : 18); tries++) {
+    const spot = (p: THREE.Vector3, k: number, more: Actor) => spots.push({ p, o: new THREE.Vector3(), v: new THREE.Vector3(), a: new THREE.Vector3(), w: new THREE.Vector3(), r: more.r, k, do: more });
+    // En primer plano, abajo, una fila con la coreografía de la sala. Solo si no tapa el texto.
+    const rowAt = D * 0.72, u = rowAt * V;
+    const free = (H - block.bottom) / H;
+    if (!tall && !last && free > 0.14) for (const a of lineup(kind, u, u * A, rnd)) {
+      const p = new THREE.Vector3(camX + a.x, camY + a.y, stopZ - rowAt + a.z);
+      if (kind === 'calendar') { // pican en el piso de verdad y suben hasta donde no molestan
+        p.y = floor + 0.62 * a.k;
+        const under = a.nx * W > block.right;
+        a.hop = Math.max(0.3, camY - (0.5 - (under ? 0.09 : Math.min(0.2, free - 0.05)) * (0.75 + 0.25 * rnd())) * u - 0.62 * a.k - p.y);
+      }
+      spot(p, a.k, a);
+    }
+    const count = spots.length ? spots.length + 7 : small ? 12 : 18;
+    for (let tries = 0; tries < 900 && spots.length < count; tries++) {
       const z = lerp(front + 0.9, stopZ - 2.6, rnd());
       const dist = stopZ - z;
       const nxp = rnd() * 1.1 - 0.05, nyp = rnd() * 1.1 - 0.05;
@@ -203,7 +227,7 @@ async function start() {
       if (py < (H < 500 ? 40 : 58) + rad || rad > H * 0.13 || hits(text) || (!last && !behind && hits([cx - sw / 2, cy - sh / 2, cx + sw / 2, cy + sh / 2]))) continue;
       const p = new THREE.Vector3(camX + (nxp - 0.5) * dist * V * A, camY + (0.5 - nyp) * dist * V, z);
       if (p.y < floor + k * 0.6 || spots.some((s) => s.p.distanceTo(p) < (s.k + k) * 0.75)) continue;
-      spots.push({ p, o: new THREE.Vector3(), v: new THREE.Vector3(), a: new THREE.Vector3(), w: new THREE.Vector3(), r: rnd() * 6.28, k });
+      spot(p, k, { nx: nxp, r: rnd() * 6.28, k, row: false, j: spots.length, base: rnd() * 6.28, way: spots.length % 2 ? 1 : -1, hop: 0 });
     }
     const props = new THREE.InstancedMesh(geo, mat, spots.length);
     props.castShadow = props.receiveShadow = true;
@@ -211,7 +235,7 @@ async function start() {
     group.add(props);
     const zone = { start: back + THICK, end: front - THICK };
     back = front - THICK;
-    return { group, hinge, screen, props, spots, zone, ball: !!ball, turn: 0, spin: 0, slabZ };
+    return { group, hinge, screen, props, spots, zone, ball: !!ball, turn: 0, spin: 0, slabZ, kind, u, came: 0, gears: 0 };
   });
 
   // ---- Cursor ----
@@ -262,9 +286,15 @@ async function start() {
   };
 
   // Sombras: la luz acompaña a la cámara en saltos de un píxel de sombra, así los bordes no vibran.
-  const sunDir = new THREE.Vector3(-7.5, 11, 16).normalize();
-  const sunRight = new THREE.Vector3().crossVectors(new THREE.Vector3(0, 1, 0), sunDir).normalize();
-  const sunUp = new THREE.Vector3().crossVectors(sunDir, sunRight);
+  const up = new THREE.Vector3(0, 1, 0), sunDir = new THREE.Vector3(), sunRight = new THREE.Vector3(), sunUp = new THREE.Vector3();
+  const light = { x: -7.5, y: 11 };
+  /** En la entrada la luz sigue al cursor y las sombras se mueven adentro de las letras. */
+  const turnSun = (k: number) => {
+    sunDir.set(lerp(-7.5, light.x, k), lerp(11, light.y, k), 16).normalize();
+    sunRight.crossVectors(up, sunDir).normalize();
+    sunUp.crossVectors(sunDir, sunRight);
+  };
+  turnSun(0);
   const texel = 30 / sun.shadow.mapSize.x;
   const aim = new THREE.Vector3();
   const placeSun = (x: number, y: number, z: number) => {
@@ -317,9 +347,10 @@ async function start() {
     return -1;
   };
   room = Math.max(0, inRoom(at));
-  document.querySelectorAll('a[href^="#"]:not([data-go])').forEach((el) => el.addEventListener('click', () => (free = true)));
-  addEventListener('keydown', (e) => { if (e.key === 'End' || e.key === 'Home') free = true; });
-  addEventListener('pointerdown', (e) => { if (e.clientX >= document.documentElement.clientWidth) free = true; });
+  const jump = () => (free = true);
+  document.querySelectorAll('a[href^="#"]:not([data-go])').forEach((el) => el.addEventListener('click', jump));
+  addEventListener('keydown', (e) => { if (e.key === 'End' || e.key === 'Home') jump(); });
+  addEventListener('pointerdown', (e) => { if (e.clientX >= document.documentElement.clientWidth) jump(); });
   let prev = gsap.ticker.time, born = -1, theme = -2, ink = '';
   let lastY = scrollY, still = 0, dir = 1, held = false;
   let wasIn = false, mapAt = -1;
@@ -393,7 +424,7 @@ async function start() {
     const y = scrollY;
     const raw = Math.min(0.1, time - prev);
     prev = time;
-    if (y > end) { // más abajo no hay 3D: no gasta batería
+    if (y > end - 4) { // más abajo no hay 3D: no gasta batería
       films.play(-1);
       at = y / H - START;
       vel = 0;
@@ -430,7 +461,7 @@ async function start() {
     if (free) {
       at += (goal - at) * (1 - Math.exp(-dt * 13));
       vel = 0;
-      if (still > 0.3 && Math.abs(goal - at) < 0.01) free = false;
+      if (still > 0.3 && Math.abs(goal - at) < 0.01) { free = false; since = -9; } // quien saltó a propósito no espera la pausa de la sala
     } else {
       const lag = 0.38, w = 2 / lag, e = 1 / (1 + w * dt + 0.48 * (w * dt) ** 2 + 0.235 * (w * dt) ** 3);
       const gap = clamp(at - goal, -PACE * lag, PACE * lag);
@@ -457,6 +488,20 @@ async function start() {
     let yaw = clamp((p.x - ahead.x) / -dz, -0.8, 0.8) * 0.5 * arc;
     let roll = -yaw * 0.35 + arc * (n % 2 ? -0.05 : 0.05);
     let veil = 0;
+    // Entrada: la cámara llega de costado, muestra la profundidad de las letras y se acomoda de frente.
+    const home0 = n === 0 && !fly ? 1 - seg(local, 0, 0.5) : 0;
+    const land = 1 - (1 - clamp((age - 0.1) / 2.6)) ** 4;
+    const orbit = home0 * ((1 - land) * (tall ? 0.45 : 0.52) + eye.x * (tall ? 0.05 : 0.065));
+    if (orbit) {
+      const r = z * (1 - (1 - land) * 0.22 * home0);
+      x += Math.sin(orbit) * r;
+      z = Math.cos(orbit) * r;
+      yaw += orbit;
+      roll += (1 - land) * home0 * -0.07;
+    }
+    light.x += ((inside ? mouse.x * 13 : -7.5 + Math.sin(time * 0.5) * 4) - light.x) * dt * 3.5;
+    light.y += ((inside ? 9.5 + mouse.y * 6 : 11 + Math.cos(time * 0.4) * 2) - light.y) * dt * 3.5;
+    turnSun(z > -THICK ? home0 : 0);
     if (fly) {
       // Clic en una letra: la cámara se mete en esa letra y sale en su sala.
       fly.t += dt;
@@ -483,6 +528,7 @@ async function start() {
           const r = list[fly.i];
           r.turn = -1.1; // la pantalla llega girando
           r.spin = 0;
+          r.came = 0;
           veil = 1;
           lastZ = NaN;
         }
@@ -510,7 +556,7 @@ async function start() {
     eye.y += ((inside ? mouse.y : 0) - eye.y) * dt * 3;
     const calm = 1 - arc;
     // Quieta respira apenas; en marcha se abre el ángulo y se siente la velocidad.
-    camera.position.set(x + (eye.x * 0.5 + Math.sin(time * 0.45) * 0.05) * calm, cy + (eye.y * 0.3 + Math.sin(time * 0.6) * 0.05) * calm, z);
+    camera.position.set(x + (eye.x * 0.26 + Math.sin(time * 0.45) * 0.05) * calm, cy + (eye.y * 0.2 + Math.sin(time * 0.6) * 0.05) * calm, z);
     camera.rotation.set(eye.y * -0.02 * calm, yaw + eye.x * 0.035 * calm, roll);
     const fov = FOV + 13 * smooth(clamp(Math.abs(speed) / 34));
     if (Math.abs(camera.fov - fov) > 0.01) { camera.fov = fov; camera.updateProjectionMatrix(); }
@@ -576,8 +622,8 @@ async function start() {
         r.spin += ((want - r.turn) * 30 - r.spin * 7.6) * dt;
         r.turn += r.spin * dt;
         const rest = 1 - clamp(Math.abs(r.turn) / 0.8);
-        r.hinge.rotation.y = r.turn + rest * eye.x * 0.05;
-        r.hinge.rotation.x = rest * eye.y * -0.03;
+        r.hinge.rotation.y = r.turn + rest * eye.x * 0.11;
+        r.hinge.rotation.x = rest * eye.y * -0.07;
         const f = films.ready(i);
         const mat = r.screen!.material;
         const map = f ? f.map : shots[i];
@@ -589,6 +635,9 @@ async function start() {
         }
       }
       // Objetos: el cursor los barre, la cámara los arrastra al pasar y chocan entre sí.
+      // La fila sube cuando se llega a la sala, de izquierda a derecha.
+      r.came = clamp(r.came + (((i === c.n && c.local > 0.95) || (i === c.n - 1 && c.local < 0.4)) ? dt : -dt * 1.5) / 1.5);
+      r.gears += dt * (0.4 + Math.min(4, Math.abs(speed) * 0.35));
       const drag = Math.exp(-dt * 1.7), dragSpin = Math.exp(-dt * 0.9);
       r.spots.forEach((sp, j) => {
         v3.copy(sp.p).add(sp.o);
@@ -626,13 +675,16 @@ async function start() {
         sp.a.addScaledVector(sp.w, dt);
         // Vuelven de a poco a mirar de frente, por el camino corto.
         if (!r.ball) { sp.w.x -= Math.sin(sp.a.x) * dt * 2.2; sp.w.y -= Math.sin(sp.a.y) * dt * 2.2; sp.w.z -= Math.sin(sp.a.z) * dt * 2.2; }
+        act(r.kind, sp.do, time, r.gears);
+        const loose = 1 - now3d.still; // las filas no flotan: hacen su número
         quat.setFromEuler(eul.set(
-          sp.a.x + Math.sin(time * 0.5 + sp.r) * 0.3,
-          sp.a.y + (r.ball ? time * 0.25 + sp.r : Math.sin(time * 0.6 + sp.r * 2) * 0.5),
-          sp.a.z + Math.sin(time * 0.35 + sp.r * 3) * 0.3));
+          sp.a.x + now3d.rx + Math.sin(time * 0.5 + sp.r) * 0.3 * loose,
+          sp.a.y + now3d.ry + (r.ball && loose ? time * 0.25 + sp.r : Math.sin(time * 0.6 + sp.r * 2) * 0.5 * loose),
+          sp.a.z + now3d.rz + Math.sin(time * 0.35 + sp.r * 3) * 0.3 * loose));
         v3.copy(sp.p).add(sp.o);
-        v3.y += Math.sin(time * 0.8 + sp.r) * 0.16;
-        r.props.setMatrixAt(j, m4.compose(v3, quat, one.setScalar(sp.k)));
+        v3.y += Math.sin(time * 0.8 + sp.r) * 0.16 * loose + now3d.y;
+        if (sp.do.row) v3.y -= (1 - clamp(r.came * 1.8 - sp.do.nx * 0.8)) ** 3 * r.u * 0.3;
+        r.props.setMatrixAt(j, m4.compose(v3, quat, one.set(now3d.sx, now3d.sy, now3d.sx).multiplyScalar(sp.k)));
       });
       r.props.instanceMatrix.needsUpdate = true;
     });

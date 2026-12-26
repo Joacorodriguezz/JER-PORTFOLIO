@@ -78,7 +78,8 @@ export const PROPS: Record<string, () => THREE.BufferGeometry> = {
     const teeth = 9;
     const s = star(teeth * 4, (i) => { const a = ((i + 0.5) / (teeth * 4)) * Math.PI * 2, r = i % 4 < 2 ? 0.58 : 0.42; return [Math.cos(a) * r, Math.sin(a) * r]; });
     s.holes.push(new THREE.Path().absarc(0, 0, 0.17, 0, Math.PI * 2, true));
-    return extrude(s, 0.24, 0.05);
+    // Centrado en su eje, no en su caja: si no, gira descentrado y no encastra.
+    return new THREE.ExtrudeGeometry(s, { depth: 0.24, bevelThickness: 0.05, bevelSize: 0.05, bevelSegments: 4, curveSegments: 18 }).translate(0, 0, -0.12);
   },
   terrain() { // marcador de mapa
     const s = new THREE.Shape();
