@@ -322,6 +322,7 @@ async function start() {
   // Si el equipo no llega, baja la resolución de a poco en vez de trabarse.
   let ratio = renderer.getPixelRatio(), slow = 0;
   const adapt = (dt: number) => {
+    if (dt >= 0.1) return; // la ventana estuvo tapada o en pausa: no es falta de potencia
     slow = clamp(slow + (dt > 0.021 ? 1 : -0.6), 0, 60);
     if (slow < 40 || ratio <= 0.8) return;
     slow = 0;
