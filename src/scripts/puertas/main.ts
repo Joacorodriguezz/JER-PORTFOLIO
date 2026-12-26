@@ -223,7 +223,7 @@ async function start() {
       const hits = (b: number[]) => px > b[0] - rad && px < b[2] + rad && py > b[1] - rad && py < b[3] + rad;
       const cx = ((0 - camX) / (D * V * A) + 0.5) * W, cy = (0.5 + camY / (D * V)) * H;
       const sw = (SW / (D * V)) * H, sh = (SH / (D * V)) * H;
-      const behind = z < slabZ - 1; // detrás de la pantalla pueden asomar
+      const behind = z < slabZ - 1.2 && k < 0.95; // detrás de la pantalla pueden asomar, sin atravesarla cuando se inclina
       if (py < (H < 500 ? 40 : 58) + rad || rad > H * 0.13 || hits(text) || (!last && !behind && hits([cx - sw / 2, cy - sh / 2, cx + sw / 2, cy + sh / 2]))) continue;
       const p = new THREE.Vector3(camX + (nxp - 0.5) * dist * V * A, camY + (0.5 - nyp) * dist * V, z);
       if (p.y < floor + k * 0.6 || spots.some((s) => s.p.distanceTo(p) < (s.k + k) * 0.75)) continue;
@@ -623,7 +623,7 @@ async function start() {
         r.spin += ((want - r.turn) * 30 - r.spin * 7.6) * dt;
         r.turn += r.spin * dt;
         const rest = 1 - clamp(Math.abs(r.turn) / 0.8);
-        r.hinge.rotation.y = r.turn + rest * eye.x * 0.11;
+        r.hinge.rotation.y = r.turn + rest * eye.x * 0.06;
         r.hinge.rotation.x = rest * eye.y * -0.07;
         const f = films.ready(i);
         const mat = r.screen!.material;

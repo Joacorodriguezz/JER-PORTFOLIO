@@ -14,12 +14,14 @@ export const works = [
     id: 'edith', name: 'Dra. Edith Noriega', relief: 'teeth', prop: '#ffffff', bg: '#4fd6ca', fg: '#0f0a24',
     text: 'El sitio de una ortodoncista con dos consultorios. Los pacientes ven los horarios y piden turno por WhatsApp.',
     did: 'Lo desarrollé con Astro: SEO técnico, lógica de horarios con tests y medición sin cookies.',
+    video: '/bloques/edith.mp4', videoTall: '/bloques/edith-m.mp4',
     demo: link('edith', 'demo'), code: link('edith', 'code'),
   },
   {
     id: 'maxwell', name: 'Maxwell S.A.', relief: 'plant', prop: '#1a1038', bg: '#f0803a', fg: '#1a1038',
     text: 'El sitio de una empresa de ingeniería y obra, con una planta industrial en 3D que se recorre con el scroll.',
     did: 'Lo hice con Next.js y Three.js, e incluye un panel para cargar trabajos, noticias y leer consultas.',
+    video: '/bloques/maxwell.mp4', videoTall: '/bloques/maxwell-m.mp4',
     demo: 'https://maxwell-sa.vercel.app', code: 'https://github.com/Joacorodriguezz/Maxwell-SA',
   },
   {
@@ -33,6 +35,7 @@ export const works = [
     id: 'miclub', name: 'MiClub', relief: 'stadium', prop: '#2c7a3f', bg: '#d9e34c', fg: '#1d2408',
     text: 'Gestión de socios y cobro de cuotas para clubes de barrio. La deuda se calcula sola a partir de los movimientos.',
     did: 'Trabajo de la UTN, en un equipo de cuatro. Está en desarrollo, con React, Express y Supabase.',
+    video: '/bloques/miclub.mp4', videoTall: '/bloques/miclub-m.mp4',
     code: 'https://github.com/Joacorodriguezz/MiClub',
   },
   {
