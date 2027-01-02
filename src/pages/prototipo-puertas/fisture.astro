@@ -1,27 +1,5 @@
 ---
-/** La historia de Fisture con dirección propia, para mandarla en una postulación. */
-import '@fontsource-variable/archivo/wdth.css';
-import '../../styles/global.css';
-import '../../styles/bloques.css';
-import '../../styles/caso.css';
-import FistureCase from '../../components/puertas/FistureCase.astro';
+import FisturePage from '../../components/puertas/FisturePage.astro';
 ---
 
-<!doctype html>
-<html lang="es">
-  <head>
-    <meta charset="utf-8" />
-    <meta name="viewport" content="width=device-width, initial-scale=1" />
-    <meta name="robots" content="noindex" />
-    <title>Fisture, por Joaquín Rodríguez</title>
-    <meta name="description" content="Cómo hice Fisture, la app que pone los partidos de tus equipos en tu calendario." />
-    <link rel="icon" type="image/svg+xml" href="/favicon.svg" />
-  </head>
-  <body class="cs">
-    <nav class="cs-bar"><a class="bq-btn" href="/#proyecto-1">Volver al portfolio</a></nav>
-    <main><FistureCase /></main>
-    <script>
-      document.querySelectorAll<HTMLVideoElement>('video[data-src]').forEach((v) => (v.src = v.dataset.src!));
-    </script>
-  </body>
-</html>
+<FisturePage lang="es" />

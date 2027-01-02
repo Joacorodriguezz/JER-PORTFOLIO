@@ -1,0 +1,32 @@
+---
+/** La historia de Fisture con dirección propia, para mandarla en una postulación. */
+import '@fontsource-variable/archivo/wdth.css';
+import '../../styles/global.css';
+import '../../styles/bloques.css';
+import '../../styles/caso.css';
+import FistureCase from './FistureCase.astro';
+import type { Lang } from '../../data/types';
+
+interface Props { lang: Lang }
+const { lang } = Astro.props;
+const t = (es: string, en: string) => (lang === 'en' ? en : es);
+---
+
+<!doctype html>
+<html lang={lang}>
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <meta name="robots" content="noindex" />
+    <title>{t('Fisture, por Joaquín Rodríguez', 'Fisture, by Joaquín Rodríguez')}</title>
+    <meta name="description" content={t('Cómo hice Fisture, la app que pone los partidos de tus equipos en tu calendario.', 'How I built Fisture, the app that puts your teams’ matches in your calendar.')} />
+    <link rel="icon" type="image/svg+xml" href="/favicon.svg" />
+  </head>
+  <body class="cs">
+    <nav class="cs-bar"><a class="bq-btn" href={t('/#proyecto-1', '/en/#proyecto-1')}>{t('Volver al portfolio', 'Back to the portfolio')}</a></nav>
+    <main><FistureCase lang={lang} /></main>
+    <script>
+      document.querySelectorAll<HTMLVideoElement>('video[data-src]').forEach((v) => (v.src = v.dataset.src!));
+    </script>
+  </body>
+</html>

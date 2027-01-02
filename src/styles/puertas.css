@@ -36,6 +36,7 @@ html:not(.reduce) .puertas [data-panel].is-on > :not(.sr-only) { opacity: 1; tra
 
 @media (max-width: 480px) {
   .pt-map button { min-width: 24px; font-size: 1.05rem; padding: 0 2px; }
+  .is-in .bq-nav [hreflang] { display: none; } /* adentro de una sala ese lugar es del mapa */
 }
 
 /* Los botones se llenan de lado, como una puerta corrediza */

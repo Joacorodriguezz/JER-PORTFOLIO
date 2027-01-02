@@ -1,0 +1,40 @@
+---
+/** Portada, "Siete puertas": cada letra de JOAQUÍN es la entrada a un proyecto, y la última, al contacto. */
+import Showcase from '../proto/Showcase.astro';
+import FistureCase from './FistureCase.astro';
+import { works } from '../../data/works';
+import { SITE } from '../../data/site';
+import type { Lang } from '../../data/types';
+import '../../styles/puertas.css';
+import '../../styles/caso.css';
+
+interface Props { lang: Lang }
+const { lang } = Astro.props;
+const t = (es: string, en: string) => (lang === 'en' ? en : es);
+const salas = [...works.map((w) => w.name[lang]), t('Contacto', 'Contact')];
+---
+
+<Showcase lang={lang} title={t('Joaquín Rodríguez, desarrollador de software', 'Joaquín Rodríguez, software developer')} path={t('/', '/en/')} theme="puertas" image={t('/og-puertas.jpg', '/og-puertas-en.jpg')} description={t('Desarrollo software de punta a punta, desde La Plata. Cada letra de mi nombre es la puerta a un proyecto.', 'I build software end to end, from La Plata, Argentina. Each letter of my name is the door to a project.')}>
+  <div slot="mapa" class="pt-map" data-map role="group" aria-label={t('Ir a un proyecto', 'Go to a project')}>
+    {[...'JOAQUÍN'].map((l, i) => <button type="button" aria-label={salas[i]} title={salas[i]}>{l}</button>)}
+  </div>
+  <section class="bq-work pt-last" id="sala-contacto" data-panel data-label={t('Contacto', 'Contact')} data-prop="#ffd23f" data-bg="#5b2bd6" data-fg="#ffffff" style="--bg:#5b2bd6;--fg:#ffffff">
+    <h2>{t('Busco trabajo', 'Open to work')}</h2>
+    <p>{t('Hoy desarrollo software en Kondor mientras curso Ingeniería en Sistemas. Más abajo está mi experiencia.', 'I currently develop software at Kondor while studying Information Systems Engineering. My experience is further down.')}</p>
+    <div class="bq-links">
+      <a class="bq-btn" href={`mailto:${SITE.email}`}>{t('Escribime un mail', 'Email me')}</a>
+      <a class="bq-btn bq-btn-line" href={SITE.linkedin} target="_blank" rel="noopener noreferrer">LinkedIn</a>
+    </div>
+  </section>
+  <div class="pt-wash" data-wash aria-hidden="true"></div>
+  <div class="pt-tip" data-tip aria-hidden="true"></div>
+  <Fragment slot="script">
+    <article class="cs cs-over" data-case="fisture" data-lenis-prevent hidden role="dialog" aria-modal="true" aria-labelledby="caso-titulo" tabindex="-1">
+      <div class="cs-bar"><button type="button" class="bq-btn" data-close>{t('Cerrar', 'Close')}</button></div>
+      <FistureCase lang={lang} />
+    </article>
+    <script>
+      import '../../scripts/puertas/main.ts';
+    </script>
+  </Fragment>
+</Showcase>

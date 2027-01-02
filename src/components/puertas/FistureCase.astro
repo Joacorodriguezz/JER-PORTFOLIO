@@ -1,59 +1,64 @@
 ---
 /** La historia de Fisture. Los datos salen de los documentos técnicos del repositorio público. */
+import type { Lang } from '../../data/types';
+
+interface Props { lang: Lang }
+const { lang } = Astro.props;
+const t = (es: string, en: string) => (lang === 'en' ? en : es);
 ---
 
 <div class="cs-body">
   <header class="cs-top">
     <h1 id="caso-titulo">Fisture</h1>
-    <p class="cs-lead">Elegís tus equipos una vez y cada partido aparece en tu calendario. Si lo reprograman, se corrige solo.</p>
-    <p>Lo hice de punta a punta: web, backend, login y tests. Está en producción en <a href="https://fisture.com" target="_blank" rel="noopener noreferrer">fisture.com</a>.</p>
+    <p class="cs-lead">{t('Elegís tus equipos una vez y cada partido aparece en tu calendario. Si lo reprograman, se corrige solo.', 'Pick your teams once and every match shows up in your calendar. If one is rescheduled, it corrects itself.')}</p>
+    <p>{t('Lo hice de punta a punta: web, backend, login y tests. Está en producción en', 'I built it end to end: site, backend, login and tests. It is live at')} <a href="https://fisture.com" target="_blank" rel="noopener noreferrer">fisture.com</a>.</p>
   </header>
-  <video class="cs-film" data-src="/bloques/fisture-lanzamiento.mp4" poster="/bloques/fisture-lanzamiento.jpg" width="1280" height="720" muted loop playsinline controls preload="none" aria-label="Video de lanzamiento de Fisture: un partido entra solo al calendario"></video>
+  <video class="cs-film" data-src="/bloques/fisture-lanzamiento.mp4" poster="/bloques/fisture-lanzamiento.jpg" width="1280" height="720" muted loop playsinline controls preload="none" aria-label={t('Video de lanzamiento de Fisture: un partido entra solo al calendario', 'Fisture launch video: a match adds itself to the calendar')}></video>
 
   <section>
-    <h2>El problema</h2>
+    <h2>{t('El problema', 'The problem')}</h2>
     <div>
-      <p>Los horarios del fútbol cambian todo el tiempo. Cargarlos a mano en el calendario es un fastidio, y si reprograman el partido el aviso queda mal.</p>
-      <p>Fisture se conecta con Google Calendar u Outlook, agrega los partidos con hora y estadio, y revisa los cambios una vez por día. Solo puede tocar los eventos que creó: no lee tu correo ni tus contactos.</p>
+      <p>{t('Los horarios del fútbol cambian todo el tiempo. Cargarlos a mano en el calendario es un fastidio, y si reprograman el partido el aviso queda mal.', 'Football kick-off times change all the time. Adding them to your calendar by hand is a chore, and if the match is rescheduled your reminder is wrong.')}</p>
+      <p>{t('Fisture se conecta con Google Calendar u Outlook, agrega los partidos con hora y estadio, y revisa los cambios una vez por día. Solo puede tocar los eventos que creó: no lee tu correo ni tus contactos.', 'Fisture connects to Google Calendar or Outlook, adds the matches with their time and stadium, and checks for changes once a day. It can only touch the events it created: it doesn’t read your email or your contacts.')}</p>
     </div>
   </section>
 
   <section class="cs-hot">
-    <h2>El día que se cayó el login</h2>
+    <h2>{t('El día que se cayó el login', 'The day login went down')}</h2>
     <div>
-      <p>El 26 de octubre de 2026 nadie podía entrar. El plan gratuito de Cloudflare permite 1.000 escrituras por día en su almacén KV y ya estaban todas usadas, con muy pocos usuarios reales.</p>
-      <p class="cs-fact"><strong>2.620</strong> pedidos al login en 24 horas. Eran de un crawler de la red de Meta, no de personas.</p>
-      <p>El error de diseño era mío: cada visita al enlace de ingreso guardaba un dato, aunque nadie llegara a entrar. Cualquier robot podía dejar a todos afuera.</p>
-      <p>Lo cambié para que ese dato viaje en una cookie firmada, que no gasta nada en el servidor. Después pasé las sesiones a la base de datos y sumé un test que falla si el login vuelve a escribir en KV.</p>
+      <p>{t('El 26 de octubre de 2026 nadie podía entrar. El plan gratuito de Cloudflare permite 1.000 escrituras por día en su almacén KV y ya estaban todas usadas, con muy pocos usuarios reales.', 'On October 26, 2026, nobody could log in. Cloudflare’s free plan allows 1,000 writes a day to its KV store, and they were all used up, with very few real users.')}</p>
+      <p class="cs-fact"><strong>{t('2.620', '2,620')}</strong> {t('pedidos al login en 24 horas. Eran de un crawler de la red de Meta, no de personas.', 'login requests in 24 hours. They came from a crawler on Meta’s network, not from people.')}</p>
+      <p>{t('El error de diseño era mío: cada visita al enlace de ingreso guardaba un dato, aunque nadie llegara a entrar. Cualquier robot podía dejar a todos afuera.', 'The design mistake was mine: every visit to the login link stored a record, even if nobody ended up logging in. Any bot could lock everyone out.')}</p>
+      <p>{t('Lo cambié para que ese dato viaje en una cookie firmada, que no gasta nada en el servidor. Después pasé las sesiones a la base de datos y sumé un test que falla si el login vuelve a escribir en KV.', 'I changed it so that record travels in a signed cookie, which uses nothing on the server. Then I moved sessions to the database and added a test that fails if login ever writes to KV again.')}</p>
     </div>
   </section>
 
   <section>
-    <h2>Medir antes de tocar</h2>
+    <h2>{t('Medir antes de tocar', 'Measure before changing anything')}</h2>
     <div>
-      <p>En noviembre se agotó otro límite: 5 millones de filas leídas por día. Sospechaba de una auditoría que había recorrido todas las páginas. Medí las consultas de una semana y no era eso.</p>
-      <p class="cs-fact"><strong>17 %</strong> de las lecturas venía de las páginas. El resto era la sincronización, que repetía los mismos controles en cada lote.</p>
-      <p>Dejé los controles para el final del recorrido y agregué un test que avisa si una consulta frecuente vuelve a leer la tabla entera.</p>
+      <p>{t('En noviembre se agotó otro límite: 5 millones de filas leídas por día. Sospechaba de una auditoría que había recorrido todas las páginas. Medí las consultas de una semana y no era eso.', 'In November another limit ran out: 5 million rows read per day. I suspected an audit that had crawled every page. I measured a week of queries, and that wasn’t it.')}</p>
+      <p class="cs-fact"><strong>{t('17 %', '17%')}</strong> {t('de las lecturas venía de las páginas. El resto era la sincronización, que repetía los mismos controles en cada lote.', 'of the reads came from the pages. The rest was the sync, which repeated the same checks in every batch.')}</p>
+      <p>{t('Dejé los controles para el final del recorrido y agregué un test que avisa si una consulta frecuente vuelve a leer la tabla entera.', 'I moved the checks to the end of the run and added a test that flags any frequent query that goes back to reading the whole table.')}</p>
     </div>
   </section>
 
   <section class="cs-prode">
     <div>
-      <h2>Después llegó el prode</h2>
-      <p>Pronosticás desde la página del partido, armás un grupo con amigos y hay una tabla por semana. Los resultados se cargan solos, con alargue y penales incluidos.</p>
-      <p>Se puede pronosticar antes de crear una cuenta, para que el registro no sea lo primero que ves.</p>
+      <h2>{t('Después llegó el prode', 'Then came the prediction game')}</h2>
+      <p>{t('Pronosticás desde la página del partido, armás un grupo con amigos y hay una tabla por semana. Los resultados se cargan solos, con alargue y penales incluidos.', 'You predict scores from the match page, set up a group with friends and get a weekly table. Results come in on their own, including extra time and penalties.')}</p>
+      <p>{t('Se puede pronosticar antes de crear una cuenta, para que el registro no sea lo primero que ves.', 'You can make predictions before creating an account, so signing up isn’t the first thing you see.')}</p>
     </div>
-    <video class="cs-film" data-src="/bloques/fisture-prode.mp4" poster="/bloques/fisture-prode.jpg" width="1080" height="1350" muted loop playsinline controls preload="none" aria-label="Video del prode de Fisture: se carga un pronóstico"></video>
+    <video class="cs-film" data-src="/bloques/fisture-prode.mp4" poster="/bloques/fisture-prode.jpg" width="1080" height="1350" muted loop playsinline controls preload="none" aria-label={t('Video del prode de Fisture: se carga un pronóstico', 'Video of Fisture’s prediction game: a prediction is entered')}></video>
   </section>
 
   <section>
-    <h2>Cómo está hecho</h2>
+    <h2>{t('Cómo está hecho', 'How it’s built')}</h2>
     <div>
-      <p>Astro con componentes de React, Cloudflare Workers, base D1 con Drizzle, y Vitest, Playwright y axe para los tests.</p>
-      <p>Cada decisión importante quedó escrita antes del código: qué pasaba, qué alternativas había y por qué elegí una. Son 42 documentos y más de 100 archivos de tests, todos públicos.</p>
+      <p>{t('Astro con componentes de React, Cloudflare Workers, base D1 con Drizzle, y Vitest, Playwright y axe para los tests.', 'Astro with React components, Cloudflare Workers, a D1 database with Drizzle, and Vitest, Playwright and axe for the tests.')}</p>
+      <p>{t('Cada decisión importante quedó escrita antes del código: qué pasaba, qué alternativas había y por qué elegí una. Son 42 documentos y más de 100 archivos de tests, todos públicos.', 'Every important decision was written down before the code: what was happening, what the options were and why I chose one. That adds up to 42 documents and more than 100 test files, all public.')}</p>
       <div class="bq-links">
-        <a class="bq-btn" href="https://fisture.com" target="_blank" rel="noopener noreferrer">Abrir el sitio</a>
-        <a class="bq-btn bq-btn-line" href="https://github.com/Joacorodriguezz/Fisture" target="_blank" rel="noopener noreferrer">Ver el código</a>
+        <a class="bq-btn" href="https://fisture.com" target="_blank" rel="noopener noreferrer">{t('Abrir el sitio', 'Open the site')}</a>
+        <a class="bq-btn bq-btn-line" href="https://github.com/Joacorodriguezz/Fisture" target="_blank" rel="noopener noreferrer">{t('Ver el código', 'See the code')}</a>
       </div>
     </div>
   </section>
