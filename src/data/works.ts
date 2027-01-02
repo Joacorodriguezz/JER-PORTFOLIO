@@ -22,7 +22,7 @@ export const works = [
     text: 'El sitio de una empresa de ingeniería y obra, con una planta industrial en 3D que se recorre con el scroll.',
     did: 'Lo hice con Next.js y Three.js, e incluye un panel para cargar trabajos, noticias y leer consultas.',
     video: '/bloques/maxwell.mp4', videoTall: '/bloques/maxwell-m.mp4',
-    demo: 'https://maxwell-sa.vercel.app', code: 'https://github.com/Joacorodriguezz/Maxwell-SA',
+    demo: 'https://maxwellsa.ar', code: 'https://github.com/Joacorodriguezz/Maxwell-SA',
   },
   {
     id: 'maps', name: 'MAPS Asesores', relief: 'terrain', prop: '#ff6b4a', bg: '#0a5a72', fg: '#ffffff',
