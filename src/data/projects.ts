@@ -136,6 +136,11 @@ export const projects: Project[] = [
     extra: ['API REST'],
     links: [
       {
+        kind: 'demo',
+        label: { es: 'Ver sitio', en: 'Live site' },
+        href: 'https://mapsasesores.com.ar',
+      },
+      {
         kind: 'code',
         label: { es: 'Código', en: 'Code' },
         href: 'https://github.com/Kondor-Corporate/MAPS-Landingpage',
@@ -146,8 +151,8 @@ export const projects: Project[] = [
       label: { es: 'Video de la intranet próximamente', en: 'Intranet video coming soon' },
     },
     note: {
-      es: 'La intranet tiene acceso restringido y no hay deploy público.',
-      en: 'The intranet is access restricted and there is no public deployment.',
+      es: 'La intranet tiene acceso restringido.',
+      en: 'The intranet is access restricted.',
     },
   },
 ];

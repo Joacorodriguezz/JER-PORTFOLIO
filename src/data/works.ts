@@ -29,7 +29,7 @@ export const works = [
     text: 'Web pública con mapa de asesores, intranet para productores y panel de administración.',
     did: 'En Kondor, participé en el relevamiento y los requerimientos de cinco módulos.',
     video: '/bloques/maps.mp4', videoTall: '/bloques/maps-m.mp4',
-    code: link('maps-sitio', 'code'),
+    demo: link('maps-sitio', 'demo'), code: link('maps-sitio', 'code'),
   },
   {
     id: 'miclub', name: 'MiClub', relief: 'stadium', prop: '#2c7a3f', bg: '#d9e34c', fg: '#1d2408',
