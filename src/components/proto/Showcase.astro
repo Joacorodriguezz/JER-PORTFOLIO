@@ -1,5 +1,5 @@
 ---
-/** Página que comparten los prototipos 3D: proyectos, experiencia, tecnologías y contacto. */
+/** Página que comparten la portada y los prototipos 3D: proyectos, experiencia, tecnologías y contacto. */
 import '@fontsource-variable/archivo/wdth.css';
 import '../../styles/global.css';
 import '../../styles/bloques.css';
@@ -13,7 +13,9 @@ const { title, path, theme, image, description } = Astro.props;
 const puertas = theme === 'puertas';
 // Las redes piden la dirección completa: sale de `site` en astro.config cuando haya dominio.
 const abs = (p: string) => new URL(p, Astro.site ?? Astro.url).href;
-const options = [['/prototipo-3d', 'Ver Bloques'], ['/prototipo-telones', 'Ver Telones'], ['/prototipo-puertas', 'Ver Siete puertas'], ['/', 'Versión actual del portfolio']];
+const home = path === '/';
+// La portada no enlaza a los prototipos: quedan solo para comparar.
+const options = home ? [['/en/', 'English version']] : [['/prototipo-3d', 'Ver Bloques'], ['/prototipo-telones', 'Ver Telones'], ['/', 'Ver el portfolio']];
 ---
 
 <!doctype html>
@@ -21,8 +23,8 @@ const options = [['/prototipo-3d', 'Ver Bloques'], ['/prototipo-telones', 'Ver T
   <head>
     <meta charset="utf-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1" />
-    <meta name="robots" content="noindex" />
-    <title>{title} · Joaquín Rodríguez</title>
+    {!home && <meta name="robots" content="noindex" />}
+    <title>{home ? title : `${title} · Joaquín Rodríguez`}</title>
     {description && <meta name="description" content={description} />}
     {image && (
       <Fragment>

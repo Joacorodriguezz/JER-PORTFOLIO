@@ -10,11 +10,12 @@ import { years, certifications, languages } from '../data/experience';
 
 interface Props {
   lang: Lang;
+  noindex?: boolean;
 }
-const { lang } = Astro.props;
+const { lang, noindex } = Astro.props;
 ---
 
-<Layout lang={lang}>
+<Layout lang={lang} noindex={noindex}>
   <Nav lang={lang} />
   <main>
     <Scene lang={lang} />

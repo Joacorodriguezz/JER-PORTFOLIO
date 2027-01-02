@@ -1,5 +1,36 @@
 ---
-import Page from '../components/Page.astro';
+/** Portada, "Siete puertas": cada letra de JOAQUÍN es la entrada a un proyecto, y la última, al contacto. */
+import Showcase from '../components/proto/Showcase.astro';
+import FistureCase from '../components/puertas/FistureCase.astro';
+import { works } from '../data/works';
+import { SITE } from '../data/site';
+import '../styles/puertas.css';
+import '../styles/caso.css';
+
+const salas = [...works.map((w) => w.name), 'Contacto'];
 ---
 
-<Page lang="es" />
+<Showcase title="Joaquín Rodríguez, desarrollador de software" path="/" theme="puertas" image="/og-puertas.jpg" description="Desarrollo software de punta a punta, desde La Plata. Cada letra de mi nombre es la puerta a un proyecto.">
+  <div slot="mapa" class="pt-map" data-map role="group" aria-label="Ir a un proyecto">
+    {[...'JOAQUÍN'].map((l, i) => <button type="button" aria-label={salas[i]} title={salas[i]}>{l}</button>)}
+  </div>
+  <section class="bq-work pt-last" id="sala-contacto" data-panel data-label="Contacto" data-prop="#ffd23f" data-bg="#5b2bd6" data-fg="#ffffff" style="--bg:#5b2bd6;--fg:#ffffff">
+    <h2>Busco trabajo</h2>
+    <p>Hoy desarrollo software en Kondor mientras curso Ingeniería en Sistemas. Más abajo está mi experiencia.</p>
+    <div class="bq-links">
+      <a class="bq-btn" href={`mailto:${SITE.email}`}>Escribime un mail</a>
+      <a class="bq-btn bq-btn-line" href={SITE.linkedin} target="_blank" rel="noopener noreferrer">LinkedIn</a>
+    </div>
+  </section>
+  <div class="pt-wash" data-wash aria-hidden="true"></div>
+  <div class="pt-tip" data-tip aria-hidden="true"></div>
+  <Fragment slot="script">
+    <article class="cs cs-over" data-case="fisture" data-lenis-prevent hidden role="dialog" aria-modal="true" aria-labelledby="caso-titulo" tabindex="-1">
+      <div class="cs-bar"><button type="button" class="bq-btn" data-close>Cerrar</button></div>
+      <FistureCase />
+    </article>
+    <script>
+      import '../scripts/puertas/main.ts';
+    </script>
+  </Fragment>
+</Showcase>

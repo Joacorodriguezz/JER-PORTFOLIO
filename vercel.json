@@ -1,0 +1,6 @@
+{
+  "redirects": [
+    { "source": "/prototipo-puertas", "destination": "/", "permanent": false },
+    { "source": "/prototipo-puertas/", "destination": "/", "permanent": false }
+  ]
+}
